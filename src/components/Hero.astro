@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/me.webp';
+import type { Lang } from '../i18n/ui';
+import { rich, useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const socials = [
+  { href: profile.linkedin, label: 'LinkedIn', icon: '/assets/icons/LinkedIn.svg', external: true },
+  { href: profile.github, label: 'GitHub', icon: '/assets/icons/GitHub.svg', external: true },
+  { href: `mailto:${profile.email}`, label: t.hero.email, icon: '/assets/icons/Mail.svg', external: false },
+];
+---
+
+<section id="top" class="mx-auto flex min-h-svh w-full max-w-5xl items-center px-6 pt-28 pb-16">
+  <div class="grid w-full items-center gap-10 md:grid-cols-[1fr_auto] md:gap-14">
+    <div class="hero-in">
+      <div class="mb-6 flex flex-wrap items-center gap-3 font-mono text-xs">
+        <span class="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-300">
+          <span class="relative flex size-2">
+            <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none"></span>
+            <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+          </span>
+          {t.hero.status}
+        </span>
+        <span class="text-subtle">{t.hero.location}</span>
+      </div>
+
+      <h1 class="text-5xl font-semibold tracking-tight text-balance md:text-7xl">
+        {profile.name}
+      </h1>
+      <p class="mt-3 font-mono text-base text-accent md:text-lg">{t.hero.role}</p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted" set:html={rich(t.hero.tagline)} />
+
+      <div class="mt-10 flex flex-wrap items-center gap-3">
+        <a
+          href={profile.cvUrl}
+          download
+          class="inline-flex items-center gap-2 rounded-full bg-accent-strong px-5 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500"
+        >
+          <img src="/assets/icons/Download.svg" alt="" class="size-5" />
+          {t.hero.downloadCv}
+        </a>
+        {
+          socials.map(({ href, label, icon, external }) => (
+            <a
+              href={href}
+              {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2.5 text-sm text-muted transition hover:border-accent/60 hover:text-fg"
+            >
+              <img src={icon} alt="" class="size-4" />
+              {label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Retrato con marco desplazado -->
+    <div class="relative order-first w-32 sm:w-44 md:order-0 md:mx-auto md:w-72 hero-in">
+      <div aria-hidden="true" class="absolute inset-0 translate-x-2 translate-y-2 rounded-3xl border border-accent/40 md:translate-x-3 md:translate-y-3"></div>
+      <Image
+        src={portrait}
+        alt={t.hero.portraitAlt}
+        width={576}
+        height={576}
+        loading="eager"
+        fetchpriority="high"
+        class="relative aspect-square w-full rounded-3xl object-cover ring-1 ring-line-strong"
+      />
+    </div>
+  </div>
+</section>

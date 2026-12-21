@@ -1,130 +1,134 @@
-<header id="main-header" class="fixed top-0 left-0 w-full z-50 flex flex-col justify-center items-center py-1 transition-all duration-300 shadow-lg backdrop-blur-md">
-    <nav class="flex flex-row gap-2 sm:gap-3 md:gap-8 lg:gap-10 xl:gap-11 opacity-70 justify-center items-center flex-nowrap">
-        <!-- Enlaces de navegación -->
-        <a href="#top" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/Home.svg" alt="Home Icon" width="26" height="26"/>
-        </a>
-        <a href="#Work-Experience" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/Job.svg" alt="Job Icon" width="30" height="30"/>
-        </a>
-        <a href="#projects" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/ProjectH.svg" alt="Project Icon" width="30" height="30"/>
-        </a>
-        <a href="#certifications" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/CertificationH.svg" alt="Certification Icon" width="30" height="30"/>
-        </a>
-        <a href="#about" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/AboutH.svg" alt="About Icon" width="30" height="30"/>
-        </a>
-        <a href="#contact" class="nav-link hover:text-violet-700 transition-colors relative px-2 py-2 border-2 border-transparent rounded-full flex items-center gap-2">
-            <img src="/assets/icons/ContactH.svg" alt="Contact Icon" width="30" height="30"/>
-        </a>
-        <div class="language-switcher ml-2 sm:ml-5 flex items-center">
-            <label for="language-selector" class="sr-only">Select Language</label>
-            <select id="language-selector" onchange="handleLanguageChange()" class="text-violet-400 bg-transparent border-2 border-violet-400 rounded-lg p-1 text-sm sm:text-base">
-                <option value="en" selected>English</option>
-                <option value="es">Español</option>
-                <option value="de">Deutsch</option>
-                <option value="fr">Français</option>
-            </select>
-        </div>
-    </nav>
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import LanguagePicker from './LanguagePicker.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const links = [
+  { href: '#experience', label: t.nav.experience },
+  { href: '#education', label: t.nav.education },
+  { href: '#projects', label: t.nav.projects },
+  { href: '#certifications', label: t.nav.certifications },
+  { href: '#about', label: t.nav.about },
+  { href: '#contact', label: t.nav.contact },
+];
+---
+
+<header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-colors duration-300">
+  <nav class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6" aria-label={t.nav.main}>
+    <a href="#top" class="font-mono text-sm font-semibold tracking-tight text-fg">
+      eric<span class="text-accent">.</span>moya
+    </a>
+
+    <div class="flex items-center gap-2">
+      <ul class="hidden items-center gap-1 lg:flex">
+        {
+          links.map(({ href, label }) => (
+            <li>
+              <a
+                href={href}
+                class="nav-link rounded-full px-3 py-1.5 text-sm text-muted transition-colors hover:text-fg"
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <LanguagePicker lang={lang} />
+
+      <!-- Menú móvil -->
+      <button
+        id="menu-button"
+        type="button"
+        class="grid size-9 place-items-center rounded-full border border-line text-muted lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={t.nav.openMenu}
+        data-label-open={t.nav.openMenu}
+        data-label-close={t.nav.closeMenu}
+      >
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <ul
+    id="mobile-menu"
+    class="mx-4 hidden flex-col rounded-2xl border border-line bg-surface/95 p-2 backdrop-blur-md lg:hidden"
+  >
+    {
+      links.map(({ href, label }) => (
+        <li>
+          <a href={href} class="nav-link block rounded-xl px-4 py-3 text-muted hover:bg-surface-2 hover:text-fg">
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </header>
 
 <style>
-    a::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(77, 76, 76, 0.151);
-        border-radius: 9999px;
-        z-index: 0;
-        transition: transform 0.30s ease-out, background-color 0.30s ease-out;
-        transform: scaleY(0);
-        transform-origin: center;
-    }
-
-    a:hover::before {
-        transform: scaleY(1);
-    }
-
-    a:hover {
-        border-color: #7c3aed; /* violet-700 */
-        color: #7c3aed;        /* violet-700 */
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .sticky-header {
-        transform: translateY(0);
-        opacity: 1;
-    }
-
-    #main-header {
-        transform: translateY(0);
-        opacity: 1;
-        backdrop-filter: blur(10px);
-    }
-
-    #main-header.hidden-header {
-        transform: translateY(-100%);
-        opacity: 0;
-    }
+  /* Fondo del header solo cuando se ha hecho scroll */
+  #site-header.scrolled {
+    background-color: rgb(11 11 16 / 0.75);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav-link.active {
+    color: var(--color-fg);
+    background-color: var(--color-surface-2);
+  }
 </style>
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const header = document.getElementById("main-header");
-    const SCROLL_ADJUST = -12; // Ajusta este valor para centrar mejor la sección
+  const header = document.getElementById('site-header');
+  const menuButton = document.getElementById('menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
 
-    document.querySelectorAll(".nav-link").forEach((link) => {
-        link.addEventListener("click", function (event) {
-            event.preventDefault();
-            const targetId = this.getAttribute("href")?.substring(1);
-            if (!targetId) return;
-            const targetElement = document.getElementById(targetId);
-            if (!targetElement || !header) return;
+  // 1. Fondo del header al hacer scroll
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-            const headerOffset = header.offsetHeight;
-            const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
-            const offsetPosition = elementPosition - headerOffset + SCROLL_ADJUST;
+  // 2. Menú móvil: abrir/cerrar y cerrar al elegir un enlace.
+  //    Las etiquetas accesibles vienen traducidas en data-label-open/close.
+  const setMenu = (open: boolean) => {
+    mobileMenu?.classList.toggle('hidden', !open);
+    mobileMenu?.classList.toggle('flex', open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    const label = open ? menuButton?.dataset.labelClose : menuButton?.dataset.labelOpen;
+    if (label) menuButton?.setAttribute('aria-label', label);
+    if (open) header?.classList.add('scrolled');
+    else onScroll();
+  };
+  menuButton?.addEventListener('click', () =>
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true'),
+  );
+  mobileMenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: "auto",
-            });
-        });
-    });
-
-    function handleLanguageChange() {
-        const languageSelector = document.getElementById("language-selector");
-        if (!languageSelector) return;
-
-        const selectedLanguage = (languageSelector as HTMLSelectElement)?.value;
-        let message = "This feature is not yet available.";
-
-        switch (selectedLanguage) {
-            case "es":
-                message = "Esta función aún no está disponible.";
-                break;
-            case "de":
-                message = "Diese Funktion ist noch nicht verfügbar.";
-                break;
-            case "fr":
-                message = "Cette fonctionnalité n'est pas encore disponible.";
-                break;
-        }
-
-        setTimeout(() => alert(message), 100); // Retraso para mejorar la compatibilidad móvil
-        languageSelector.blur(); // Forzar pérdida de foco en móviles
-    }
-
-    const languageSelector = document.getElementById("language-selector");
-    if (languageSelector) {
-        languageSelector.addEventListener("change", handleLanguageChange);
-    }
-});
-
+  // 3. Resalta el enlace de la sección visible
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link');
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === id));
+      }
+    },
+    // Una sección está "activa" cuando cruza la franja central de la pantalla
+    { rootMargin: '-45% 0px -50% 0px' },
+  );
+  document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
 </script>

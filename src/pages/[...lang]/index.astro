@@ -1,0 +1,63 @@
+---
+/**
+ * Una sola plantilla genera una página estática por idioma al compilar:
+ *   /     -> inglés (idioma por defecto, sin prefijo)
+ *   /es/  -> español
+ *   /de/  -> alemán
+ *   /fr/  -> francés
+ * [...lang] es un parámetro "rest": puede quedar vacío (undefined), y entonces la ruta es "/".
+ */
+import Layout from '../../layouts/Layout.astro';
+import SectionContainer from '../../components/SectionContainer.astro';
+import Hero from '../../components/Hero.astro';
+import Work from '../../components/Work.astro';
+import Education from '../../components/Education.astro';
+import Projects from '../../components/Projects.astro';
+import Certifications from '../../components/Certifications.astro';
+import About from '../../components/About.astro';
+import Contact from '../../components/Contact.astro';
+import { defaultLang, type Lang } from '../../i18n/ui';
+import { langs, useTranslations } from '../../i18n/utils';
+
+export function getStaticPaths() {
+  return langs.map((lang) => ({
+    params: { lang: lang === defaultLang ? undefined : lang },
+    props: { lang },
+  }));
+}
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<Layout lang={lang}>
+  <Hero lang={lang} />
+
+  <SectionContainer id="experience" index="01" title={t.sections.experience}>
+    <Work lang={lang} />
+  </SectionContainer>
+
+  <SectionContainer id="education" index="02" title={t.sections.education}>
+    <Education lang={lang} />
+  </SectionContainer>
+
+  <SectionContainer id="projects" index="03" title={t.sections.projects}>
+    <Projects lang={lang} />
+  </SectionContainer>
+
+  <SectionContainer id="certifications" index="04" title={t.sections.certifications}>
+    <Certifications lang={lang} />
+  </SectionContainer>
+
+  <SectionContainer id="about" index="05" title={t.sections.about}>
+    <About lang={lang} />
+  </SectionContainer>
+
+  <SectionContainer id="contact" index="06" title={t.sections.contact}>
+    <Contact lang={lang} />
+  </SectionContainer>
+</Layout>

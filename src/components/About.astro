@@ -1,130 +1,125 @@
 ---
-const softSkills = [
-    { name: "Communication", percentage: 80 },
-    { name: "Teamwork", percentage: 85 },
-    { name: "Adaptability", percentage: 80 },
-    { name: "Problem Solving", percentage: 75 },
-    { name: "Creativity", percentage: 75 },
-    { name: "Leadership", percentage: 65 },
-    { name: "Time Management", percentage: 80 },
-    { name: "Critical Thinking", percentage: 70 }
+import type { Lang } from '../i18n/ui';
+import { formatNumber, rich, useTranslations } from '../i18n/utils';
+import { studies } from '../data/education';
+import { certifications } from '../data/certifications';
+import { projects } from '../data/projects';
+import { interests } from '../data/interests';
+import Skills from './Skills.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Cifras destacadas. Las que salen de los datos se actualizan solas al añadir
+// una certificación o un proyecto.
+const grade = studies.find((s) => s.grade)?.grade ?? 0;
+const stats: { value?: number; decimals?: number; text?: string; label: string }[] = [
+  { value: grade, decimals: 2, label: t.about.stats.grade },
+  { text: t.about.stats.year, label: t.about.stats.yearLabel },
+  { value: certifications.length, decimals: 0, label: t.about.stats.certifications },
+  { value: projects.length, decimals: 0, label: t.about.stats.projects },
 ];
-const hardSkills = [
-    { name: "Dart", icon: "assets/icons/Dart.svg"},
-    { name: "C#", icon: "/assets/icons/CSharp.svg"},
-    { name: "Python", icon: "/assets/icons/Python.svg"},
-    { name: "Java", icon: "/assets/icons/Java.svg"},
-    { name: "Kotlin", icon: "/assets/icons/Kotlin.svg"},
-    { name: "JavaScript", icon: "/assets/icons/JavaScript.svg"},
-    { name: "Unity", icon: "/assets/icons/Unity.svg"},
-    { name: "Flutter", icon: "/assets/icons/Flutter.svg"},
-    { name: "Astro", icon: "/assets/icons/Astro.svg"},
-    { name: "TailwindCSS", icon: "/assets/icons/TailwindCSS.svg"},
-    { name: "Spring", icon: "/assets/icons/Spring.svg"},
-    { name: "Django", icon: "/assets/icons/Django.svg"},
-    { name: "MySQL", icon: "/assets/icons/MySQL.svg"},
-    { name: "PostgreSQL", icon: "/assets/icons/PostgreSQL.svg"},
-    { name: "Postman", icon:"/assets/icons/Postman.svg"}
-];
+
 ---
 
-<section class="max-w-5xl mx-auto px-4">
-    <div class="relative flex flex-col items-center mb-12">
-        <div class="relative z-10 w-full max-w-5xl px-2 sm:px-4 md:px-12 py-8 sm:py-10 md:py-12 space-y-6 sm:space-y-7">
-            <h2 class="text-2xl sm:text-3xl md:text-5xl font-extrabold text-white mb-8 sm:mb-12 md:mb-16 drop-shadow-xl text-center relative">
-            <span class="relative z-10 inline-flex items-center gap-2 px-2 sm:px-4 py-1.5 sm:py-2 bg-linear-to-r from-violet-600/80 via-purple-700/80 to-gray-900/80 rounded-2xl shadow-lg border-2 sm:border-4 border-violet-400/60 whitespace-nowrap">
-                Hi! I'm Eric <span class="text-xl sm:text-2xl md:text-4xl">👋</span>
-            </span>
-            <span class="absolute inset-0 blur-lg opacity-40 bg-linear-to-r from-violet-400 via-purple-500 to-gray-800 rounded-2xl -z-1"></span>
-            </h2>
-            <h3 class="text-lg sm:text-xl font-bold text-violet-300 mt-4 sm:mt-6">Passion & Background</h3>
-            <p class="text-base sm:text-lg md:text-xl text-gray-100 leading-relaxed sm:leading-7 font-medium text-justify">
-            I’m deeply passionate about <span class="font-semibold text-violet-300">multiplatform development</span> and thrive on building efficient, scalable, and user-friendly applications. A <span class="font-semibold text-purple-300">self-taught developer</span>, I hold a <span class="font-semibold text-violet-300">Grado Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)</span> from Spain, which qualifies me as a Higher Technician in this field. I constantly push myself beyond the classroom, embracing new technologies and tackling challenges with enthusiasm.
-            </p>
-            <h3 class="text-lg sm:text-xl font-bold text-violet-300 mt-4 sm:mt-6">Future Plans & Motivation</h3>
-            <p class="text-base sm:text-lg md:text-xl text-gray-100 leading-relaxed sm:leading-7 font-medium text-justify">
-            Having completed my DAM studies, I am now preparing to embark on a <span class="font-semibold text-violet-300">Computer Engineering</span> degree. I’m highly motivated to keep expanding my skill set—applying fresh knowledge to real-world problems and crafting tangible solutions.
-            </p>
-            <h3 class="text-lg sm:text-xl font-bold text-violet-300 mt-4 sm:mt-6">Interests & Hobbies</h3>
-            <p class="text-base sm:text-lg md:text-xl text-gray-100 leading-relaxed sm:leading-7 font-medium text-justify mb-0">
-            Outside of coding, I’m an avid gamer and enjoy exploring new restaurants. I’m also involved in an animal-rescue group dedicated to finding loving homes for abandoned pets. Speaking of which, my two cats, <span class="font-semibold text-fuchsia-300">Loki</span> and <span class="font-semibold text-fuchsia-300">Wanda</span>, keep me company every day 🐾 — and yes, they’re named after Marvel superheroes (no world domination or chaos at home… for now).
-            </p>
-        </div>
-        <div class="flex gap-6 mt-6 z-10">
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-linear-to-br from-fuchsia-400 to-violet-600 text-white text-2xl shadow-lg animate-spin-slow">🎮</span>
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-linear-to-br from-purple-400 to-violet-400 text-white text-2xl shadow-lg animate-wiggle">🎬</span>
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-linear-to-br from-violet-400 to-fuchsia-400 text-white text-2xl shadow-lg animate-bounce">🐱</span>
-        </div>
-    </div>
-    <style>
-        @keyframes spin-slow {
-            0% { transform: rotate(0deg);}
-            100% { transform: rotate(360deg);}
-        }
-        .animate-spin-slow {
-            animation: spin-slow 6s linear infinite;
-        }
-        @keyframes wiggle {
-            0%, 100% { transform: rotate(-8deg);}
-            50% { transform: rotate(8deg);}
-        }
-        .animate-wiggle {
-            animation: wiggle 1.5s ease-in-out infinite;
-        }
-    </style>
+<div data-reveal>
+  <div>
+    <p class="max-w-3xl text-xl leading-relaxed text-pretty text-muted md:text-2xl md:leading-relaxed" set:html={rich(t.about.intro)} />
 
-    <hr class="my-10 border-violet-700 rounded-full" />
+    <!-- Cifras: el número final ya está en el HTML; el JS solo anima la cuenta -->
+    <dl class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {
+        stats.map((stat) => (
+          <div class="flex flex-col-reverse justify-end rounded-2xl border border-line bg-surface p-4">
+            <dt class="mt-1 text-xs leading-snug text-muted">{stat.label}</dt>
+            <dd
+              class="font-mono text-3xl font-semibold text-fg"
+              data-count-to={stat.value}
+              data-decimals={stat.decimals}
+            >
+              {stat.text ?? formatNumber(stat.value!, lang)}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
 
-    <div class="grid grid-cols-1 gap-2">
-        <div>
-            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 text-violet-400 drop-shadow-lg animate-pulse">
-                Technical Skills
-            </h3>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {hardSkills.map(skill => (
-                    <div class="flex flex-col items-center bg-linear-to-br from-violet-900 to-gray-900 rounded-2xl p-6 shadow-md border-2 border-gray-800/40">
-                        <img src={skill.icon} alt={`${skill.name} icon`} class="w-10 h-10 mb-2" loading="lazy"/>
-                        <span class="text-lg font-bold text-white mb-1">{skill.name}</span>
-                    </div>
-                ))}
-            </div>
-        </div>
+</div>
 
-        <hr class="my-10 border-violet-700 rounded-full" />
+<Skills lang={lang} />
 
-        <div>
-            <h3 class="text-2xl font-bold mb-6 flex items-center gap-2 text-violet-400 drop-shadow-lg animate-pulse">
-                Soft Skills
-            </h3>
-            <div class="flex flex-wrap gap-6 justify-center">
-                {softSkills.map(skill => (
-                    <div class="flex flex-col items-center bg-linear-to-br from-violet-900 to-gray-900 rounded-full px-8 py-6 shadow-md border-2 border-gray-800/40 min-w-[140px]">
-                        <span class="text-lg font-bold text-white mb-2">{skill.name}</span>
-                        <div class="relative w-20 h-20 mb-2">
-                            <svg class="absolute top-0 left-0 w-full h-full" viewBox="0 0 36 36">
-                                <path
-                                    class="text-gray-700"
-                                    stroke="currentColor"
-                                    stroke-width="4"
-                                    fill="none"
-                                    d="M18 2a16 16 0 1 1 0 32 16 16 0 1 1 0-32"
-                                />
-                                <path
-                                    class="text-green-400"
-                                    stroke="currentColor"
-                                    stroke-width="4"
-                                    fill="none"
-                                    stroke-linecap="round"
-                                    stroke-dasharray="100"
-                                    stroke-dashoffset={100 - skill.percentage}
-                                    d="M18 2a16 16 0 1 1 0 32 16 16 0 1 1 0-32"
-                                />
-                            </svg>
-                            <span class="absolute inset-0 flex items-center justify-center text-xl font-bold text-green-300">{skill.percentage}%</span>
-                        </div>
-                    </div>
-                ))}
-            </div>
-        </div>
-    </div>
-</section>
+<!-- Más allá del código -->
+<div class="mt-16" data-reveal>
+  <h3 class="mb-5 font-mono text-sm text-accent">{t.about.beyond}</h3>
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      interests.map((interest) => (
+        <li class="interest group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent/45">
+          <span
+            class="interest-icon mb-4 grid size-11 place-items-center rounded-xl bg-accent/12 text-accent transition-colors group-hover:bg-accent-strong group-hover:text-white [&_svg]:size-5"
+            aria-hidden="true"
+            set:html={interest.icon}
+          />
+          <p class="font-medium text-fg">{interest.title[lang]}</p>
+          {interest.note && <p class="mt-1 text-sm leading-snug text-muted">{interest.note[lang]}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .interest:hover .interest-icon :global(svg) {
+    animation: bounce-tilt 0.6s ease-in-out;
+  }
+  @keyframes bounce-tilt {
+    0%, 100% { transform: none; }
+    30% { transform: translateY(-3px) rotate(-10deg); }
+    60% { transform: translateY(0) rotate(8deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .interest:hover .interest-icon :global(svg) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Cuenta animada de 0 al valor final cuando la cifra entra en pantalla.
+  const lang = document.documentElement.lang;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const animate = (el: HTMLElement) => {
+    const target = Number(el.dataset.countTo);
+    const decimals = Number(el.dataset.decimals ?? 0);
+    const format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const duration = 1200;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic: rápido al principio, suave al final
+      el.textContent = format.format(target * eased);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (!reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          animate(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll<HTMLElement>('[data-count-to]').forEach((el) => observer.observe(el));
+  }
+</script>

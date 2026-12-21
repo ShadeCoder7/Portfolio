@@ -1,0 +1,69 @@
+---
+import { languages, type Lang } from '../i18n/ui';
+import { langs, localizePath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<details class="lang-picker relative">
+  <summary
+    class="flex cursor-pointer list-none items-center gap-1.5 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-line-strong hover:text-fg [&::-webkit-details-marker]:hidden"
+    aria-label={`${t.nav.language}: ${languages[lang]}`}
+  >
+    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"></path>
+    </svg>
+    {lang.toUpperCase()}
+  </summary>
+
+  <ul class="absolute right-0 mt-2 w-40 overflow-hidden rounded-xl border border-line bg-surface p-1 shadow-xl shadow-black/40">
+    {
+      langs.map((code) => (
+        <li>
+          <a
+            href={localizePath(code)}
+            hreflang={code}
+            lang={code}
+            data-lang-link
+            aria-current={code === lang ? 'true' : undefined}
+            class:list={[
+              'flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-surface-2',
+              code === lang ? 'text-fg' : 'text-muted',
+            ]}
+          >
+            {languages[code]}
+            <span class="font-mono text-xs text-subtle">{code.toUpperCase()}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.lang-picker').forEach((picker) => {
+    // Cerrar al pulsar fuera o con Escape
+    document.addEventListener('click', (e) => {
+      if (!picker.contains(e.target as Node)) picker.open = false;
+    });
+    picker.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        picker.open = false;
+        picker.querySelector('summary')?.focus();
+      }
+    });
+
+    // Al cambiar de idioma, conservar la sección actual (#projects, #contact...)
+    picker.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
+      link.addEventListener('click', () => {
+        link.hash = window.location.hash;
+      });
+    });
+  });
+</script>

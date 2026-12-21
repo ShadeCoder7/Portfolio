@@ -1,161 +1,122 @@
 ---
-const PROJECTS = [
-  {
-    title: "Hope & Paws – Animal Adoption Mobile App",
-    description:
-      "Developed a cross-platform mobile application to streamline responsible animal adoption in Spain. Built with Flutter and ASP.NET Core, it features secure Firebase authentication, real-time animal profile management, adoption request workflows, incident reporting, and a Dockerized PostgreSQL backend.",
-    link: "",
-    github: "https://github.com/ShadeCoder7/pet_app",
-    image: "/Projects-photo/Project-3-photo.webp",
-    tags: ["Flutter", "Dart", "ASP.NET Core", "C#", "PostgreSQL", "Firebase"],
-  },
-  /* Uncomment when the project is ready{
-    title: "Daily Habit RPG – Gamified Habit Tracker Mobile App",
-  description:
-    "Developed a cross-platform Unity application to track daily habits with an RPG-style gamification layer. Built with C#, it features full CRUD habit management, an XP and leveling system, Tamagotchi-inspired avatar progression, achievement unlocking, local data persistence via PlayerPrefs, and pixel-art retro game aesthetics.",
-  link: "",
-  github: "",
-  image: "/Projects-photo/Project-4-habit-photo.webp",
-  tags: ["Unity", "C#"]
-  }, */
-  {
-    title:
-      "Credit Card Fraud Detection - Leveraging Machine Learning for Enhanced Security",
-    description:
-      "Developed an AI-powered solution for credit card fraud detection. " +
-      "Focused on data cleaning, statistical analysis, visualization, and training machine learning models, achieving high accuracy in identifying fraudulent transactions.",
-    link: "",
-    github: "https://github.com/ShadeCoder7/credit-card-fraud-detection",
-    image: "/Projects-photo/Project-2-photo.webp",
-    tags: ["Python", "Pandas", "Numpy", "Matplotlib", "Seaborn"],
-  },
-  {
-    title: "My Personal Portfolio - Designed and Built from Scratch",
-    description:
-      "A personal portfolio designed and built from scratch to showcase my skills, experience, and projects. " +
-      "Focused on clean design, intuitive navigation, and a well-structured layout to deliver a seamless user experience.",
-    link: "https://ericm-dev-portfolio.netlify.app",
-    github: "https://github.com/ShadeCoder7/Portfolio",
-    image: "/Projects-photo/Project-1-photo.webp",
-    tags: ["Astro", "TailwindCSS", "HTML", "CSS", "JavaScript"],
-  },
-  {
-    title: "School Management System - Enhancing Educational Processes",
-    description:
-      "Designing and developing a comprehensive school management system to enhance educational processes. " +
-      "Focused on delivering user-friendly and efficient solutions for managing school activities, student records, and administrative tasks.",
-    link: "",
-    github: "",
-    image: "",
-    tags: [
-      "Figma",
-      "MySQL",
-      "Django",
-      "Python",
-      "React",
-      "JavaScript",
-      "HTML",
-      "CSS",
-    ],
-  },
-  {
-    title:
-      "Culinary Social Network - Building a Community for Food Enthusiasts",
-    description:
-      "Creating a culinary-focused social network to build a vibrant community for sharing recipes and culinary experiences. " +
-      "Focused on fostering connections, sharing knowledge, and creating engaging culinary content.",
-    link: "",
-    github: "",
-    image: "",
-    tags: ["Java", "MySQL", "JavaScript", "Astro", "TailwindCSS"],
-  },
-];
+import { Image } from 'astro:assets';
+import type { Lang } from '../i18n/ui';
+import { formatMonth, useTranslations } from '../i18n/utils';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
-<section class="py-20 px-4 max-w-3xl mx-auto">
-  <div class="flex flex-col gap-12">
-    {
-      PROJECTS.map(({ image, title, description, tags, github, link }) => (
-        <article class="relative bg-linear-to-br from-violet-950 via-violet-950 to-indigo-900 border border-violet-900/40 rounded-3xl shadow-xl overflow-hidden group hover:scale-[1.025] transition-transform duration-300">
-          <div class="relative">
-            {image ? (
-              <div class="w-full aspect-video bg-[#1e1b4b] rounded-t-3xl overflow-hidden flex items-center justify-center">
-                <img
-                  class="w-full h-full object-contain rounded-t-3xl object-center"
-                  src={image}
-                  alt={`Screenshot of the project ${title}`}
-                  onerror="this.style.display = 'none'"
-                  loading="lazy"
-                  aria-label={`Screenshot of the project ${title}`}
-                  style="background: #1e1b4b;"
-                />
-              </div>
+<div class="grid gap-6 md:grid-cols-2">
+  {
+    projects.map((project, i) => {
+      // El primer proyecto se destaca: ocupa las dos columnas con imagen y texto lado a lado
+      const featured = i === 0;
+      const title = project.title[lang];
+      return (
+        <article
+          data-reveal
+          class:list={[
+            'group flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong',
+            featured && 'md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr]',
+          ]}
+        >
+          <div
+            class:list={[
+              'relative aspect-video overflow-hidden border-b border-line bg-surface-2',
+              featured && 'md:aspect-auto md:min-h-80 md:border-r md:border-b-0',
+            ]}
+          >
+            {project.image ? (
+              <Image
+                src={project.image}
+                alt={`${t.projects.screenshotOf} ${title}`}
+                widths={[480, 800, 1200]}
+                sizes={featured ? '(min-width: 768px) 560px, 100vw' : '(min-width: 768px) 480px, 100vw'}
+                class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
             ) : (
-              <div class="w-full h-56 flex items-center justify-center bg-gray-900/60 rounded-t-3xl">
-                <span class="text-base text-yellow-200 font-semibold">
-                  Photos coming soon...
+              // Sin captura: portada tipográfica con el nombre del proyecto
+              <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] bg-size-[16px_16px]">
+                <span class="font-mono text-2xl text-fg/80">
+                  <span class="text-accent">&lt;</span>
+                  {title}
+                  <span class="text-accent"> /&gt;</span>
                 </span>
               </div>
             )}
-            <div class="absolute top-4 right-4 flex gap-2 z-10">
-              {github && (
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bg-violet-700/90 p-2 rounded-full shadow-sm hover:bg-violet-800 transition-colors"
-                  aria-label={`View the project code for ${title} on GitHub`}
-                >
-                  <img
-                    src="/assets/icons/GitHub.svg"
-                    alt="GitHub icon"
-                    class="w-5 h-5"
-                    loading="lazy"
-                  />
-                </a>
-              )}
-              {link && (
-                <a
-                  href={link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="bg-green-700/90 p-2 rounded-full shadow-sm hover:bg-green-800 transition-colors"
-                  aria-label={`Visit the live project ${title}`}
-                >
-                  <img
-                    src="/assets/icons/Link.svg"
-                    alt="Link icon"
-                    class="w-5 h-5"
-                    loading="lazy"
-                  />
-                </a>
-              )}
-            </div>
           </div>
-          <div class="p-8 flex flex-col h-full bg-linear-to-b from-violet-950/80 via-violet-900/90 to-indigo-950/80">
-            <h3 class="text-2xl font-extrabold text-violet-400 mb-2 group-hover:text-yellow-300 transition-colors tracking-wide drop-shadow-sm">
-              {title}
-            </h3>
-            <hr class="border-violet-700 mb-4" />
-            <p class="text-white mb-6 text-base font-medium italic">
-              {description}
-            </p>
-            <div>
-              <span class="block text-sm font-bold text-yellow-300 mb-2 uppercase tracking-wider">
-                Technologies:
-              </span>
-              <ul class="flex flex-wrap gap-2 mb-2">
-                {Array.isArray(tags) &&
-                  tags.map((tag) => (
-                    <li class="bg-indigo-600/20 border border-indigo-400/40 rounded-full px-3 py-1 text-indigo-200 text-xs font-semibold shadow-sm hover:bg-indigo-500/40 transition">
-                      {tag}
-                    </li>
-                  ))}
-              </ul>
+
+          <div class="flex flex-1 flex-col p-6 md:p-7">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-xl font-medium text-fg">{title}</h3>
+                <p class="mt-1 text-sm text-accent">{project.subtitle[lang]}</p>
+              </div>
+              <div class="flex shrink-0 flex-col items-end gap-1.5">
+                {project.badge && (
+                  <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">
+                    {project.badge}
+                  </span>
+                )}
+                {project.date && <span class="font-mono text-xs text-subtle">{formatMonth(project.date, lang)}</span>}
+              </div>
             </div>
+
+            <p class="mt-4 leading-relaxed text-muted">{project.description[lang]}</p>
+
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.projects.technologies}>
+              {project.tags.map((tag) => (
+                <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-muted">{tag}</li>
+              ))}
+            </ul>
+
+            {(project.github || project.link) && (
+              <div class="mt-auto flex gap-5 pt-6 text-sm">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
+                  >
+                    <img src="/assets/icons/GitHub.svg" alt="" class="size-4" />
+                    {t.projects.sourceCode}
+                  </a>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
+                  >
+                    <img src="/assets/icons/Link.svg" alt="" class="size-4" />
+                    {t.projects.liveSite}
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </article>
-      ))
-    }
-  </div>
-</section>
+      );
+    })
+  }
+</div>
+
+<div class="mt-10 text-center" data-reveal>
+  <a
+    href={`${profile.github}?tab=repositories`}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-accent"
+  >
+    {t.projects.more} <span aria-hidden="true">→</span>
+  </a>
+</div>

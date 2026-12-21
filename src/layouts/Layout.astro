@@ -1,63 +1,80 @@
 ---
 import '@fontsource-variable/rubik';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+// Vite resuelve `?url` a la ruta final (con hash) del fichero, para poder precargarlo.
+import rubikLatin from '@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url';
 
 import Header from '../components/Header.astro';
-import Footer from "../components/Footer.astro";
+import Footer from '../components/Footer.astro';
+import { defaultLang, type Lang } from '../i18n/ui';
+import { langs, localizePath, useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
 
-interface Props{
-	title: string;
-	description: string
+interface Props {
+  lang: Lang;
 }
 
-const { description, title } = Astro.props;
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const title = `${profile.name} · ${t.hero.role}`;
+// URL absoluta de una versión de la página (necesita `site` en astro.config.mjs)
+const absolute = (l: Lang) => new URL(localizePath(l), Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="theme-color" content="#0b0b10" />
+    <link rel="preload" href={rubikLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href={absolute(lang)} />
+
+    <!-- hreflang: le dice a Google qué URL corresponde a cada idioma -->
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute(defaultLang)} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={absolute(lang)} />
+    <meta property="og:locale" content={lang} />
+
     <link rel="icon" href="/assets/icons/Logo.ico" type="image/x-icon" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
+    <!-- Se ejecuta antes de pintar: activa las animaciones solo si hay JS -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
-  <body class="px-9">
-    <div class="fixed inset-0 z-[-2] h-full w-full bg-neutral-950 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]" aria-hidden="true"></div>
-    <Header />
-    
-    <!-- Main content -->
+  <body class="min-h-screen font-sans text-fg">
+    <!-- Fondo: cuadrícula de puntos que se desvanece + halo violeta -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
+      <div class="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.06)_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_70%_50%_at_50%_0%,#000_40%,transparent_100%)]"></div>
+      <div class="absolute -top-40 left-1/2 h-112 w-3xl -translate-x-1/2 rounded-full bg-accent-strong/20 blur-[120px]"></div>
+    </div>
+
+    <Header lang={lang} />
     <main>
       <slot />
     </main>
-    
-    <Footer />
-  </body>  
+    <Footer lang={lang} />
+
+    <script>
+      // Revela los elementos [data-reveal] cuando entran en pantalla.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target); // solo una vez
+            }
+          }
+        },
+        { rootMargin: '0px 0px -10% 0px' },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+    </script>
+  </body>
 </html>
-
-<style is:global>
-  html {
-    font-family: "Rubik Variable", Arial, sans-serif;
-  }
-
-  body {
-    background-color: #353535;
-    color: #ffffff; 
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh; 
-    scroll-behavior: smooth;
-  }
-
-  /* Reduce motion for accessibility */
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-
-  :root {
-    color-scheme: dark;
-  }
-</style>

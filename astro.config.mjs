@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // URL pública: se usa para generar URLs absolutas (canonical, hreflang, Open Graph)
+  site: 'https://ericm-dev-portfolio.netlify.app',
   // Astro 7 aplica por defecto las reglas de espacios de JSX ('jsx'), que
   // eliminan los saltos de línea entre elementos (p. ej. "on <span>AI</span> and"
   // se pegaba como "onAIand"). `true` mantiene el comportamiento de Astro 5.
