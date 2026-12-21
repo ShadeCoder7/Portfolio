@@ -1,111 +1,111 @@
 ---
-const techStack = [
-  { name: 'Dart', icon: '/assets/icons/Dart.svg' },
-  { name: 'C#', icon: '/assets/icons/CSharp.svg' },
-  { name: 'Python', icon: '/assets/icons/Python.svg' },
-  { name: 'Java', icon: '/assets/icons/Java.svg' },
-  { name: 'Kotlin', icon: '/assets/icons/Kotlin.svg' },
-  { name: 'JavaScript', icon: '/assets/icons/JavaScript.svg' },
-  { name: 'Flutter', icon: '/assets/icons/Flutter.svg' },
-  { name: 'Unity', icon: '/assets/icons/Unity.svg' },
-  { name: 'Spring', icon: '/assets/icons/Spring.svg' },
-  { name: 'Django', icon: '/assets/icons/Django.svg' },
-  { name: 'Astro', icon: '/assets/icons/Astro.svg' },
-  { name: 'Tailwind CSS', icon: '/assets/icons/TailwindCSS.svg' },
-  { name: 'MySQL', icon: '/assets/icons/MySQL.svg' },
-  { name: 'PostgreSQL', icon: '/assets/icons/PostgreSQL.svg' },
-  { name: 'Postman', icon: '/assets/icons/Postman.svg' },
-];
+import type { Lang } from '../i18n/ui';
+import { rich, useTranslations } from '../i18n/utils';
+import { skillGroups } from '../data/skills';
 
-const softSkills = [
-  'Teamwork',
-  'Communication',
-  'Adaptability',
-  'Time management',
-  'Problem solving',
-  'Creativity',
-  'Critical thinking',
-  'Leadership',
-];
+interface Props {
+  lang: Lang;
+}
 
-// Datos de la tarjeta "about.ts": [clave, valor]
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Datos de la tarjeta "about.ts". Las claves son código, así que no se traducen.
 const facts: [string, string][] = [
-  ['role', 'Software & Mobile Developer'],
-  ['location', 'Seville, Spain'],
-  ['education', 'DAM (Higher Technician)'],
-  ['studying', 'Computer Engineering'],
-  ['interests', 'AI, cross-platform apps'],
+  ['role', t.hero.role],
+  ['location', t.about.facts.location],
+  ['education', t.about.facts.education],
+  ['studying', t.about.facts.studying],
+  ['languages', t.about.facts.languages],
   ['cats', 'Loki & Wanda'],
+];
+
+const blocks = [
+  [t.about.background, t.about.backgroundText],
+  [t.about.next, t.about.nextText],
+  [t.about.beyond, t.about.beyondText],
 ];
 ---
 
 <div class="grid gap-12 md:grid-cols-[1fr_22rem]">
   <div class="space-y-8 text-lg leading-relaxed text-muted" data-reveal>
-    <div>
-      <h3 class="mb-2 font-mono text-sm text-accent">Background</h3>
-      <p>
-        I’m deeply passionate about <span class="text-fg">multiplatform development</span> and thrive on
-        building efficient, scalable, and user-friendly applications. A
-        <span class="text-fg">self-taught developer</span>, I hold a <span class="text-fg">Higher Technician degree in
-        Multiplatform Application Development (DAM)</span> from Spain, and I constantly push myself beyond the
-        classroom, embracing new technologies and tackling challenges with enthusiasm.
-      </p>
-    </div>
-    <div>
-      <h3 class="mb-2 font-mono text-sm text-accent">What’s next</h3>
-      <p>
-        Having completed my DAM studies, I’m now pursuing a <span class="text-fg">Computer Engineering</span>
-        degree, motivated to keep expanding my skill set and apply fresh knowledge to real-world problems.
-      </p>
-    </div>
-    <div>
-      <h3 class="mb-2 font-mono text-sm text-accent">Beyond code</h3>
-      <p>
-        I’m an avid gamer and enjoy exploring new restaurants. I’m also involved in an animal-rescue group that
-        finds loving homes for abandoned pets. My two cats, <span class="text-fg">Loki</span> and
-        <span class="text-fg">Wanda</span>, keep me company every day — and yes, they’re named after Marvel
-        characters (no world domination at home… for now).
-      </p>
-    </div>
+    {
+      blocks.map(([heading, text]) => (
+        <div>
+          <h3 class="mb-2 font-mono text-sm text-accent">{heading}</h3>
+          <p set:html={rich(text)} />
+        </div>
+      ))
+    }
   </div>
 
   <!-- Tarjeta estilo editor de código -->
   <aside class="self-start overflow-hidden rounded-2xl border border-line bg-surface font-mono text-xs md:sticky md:top-24" data-reveal>
-    <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+    <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
       <span class="size-2.5 rounded-full bg-white/15"></span>
       <span class="size-2.5 rounded-full bg-white/15"></span>
       <span class="size-2.5 rounded-full bg-white/15"></span>
-      <span class="ml-2 text-xs text-subtle">about.ts</span>
+      <span class="ml-2 text-subtle">about.ts</span>
     </div>
-    <pre class="overflow-x-auto p-5 leading-7"><code><span class="text-accent">const</span> <span class="text-fg">eric</span> <span class="text-subtle">=</span> <span class="text-subtle">{"{"}</span>
-{facts.map(([key, value]) => (
-  <span>  <span class="text-sky-300">{key}</span><span class="text-subtle">:</span> <span class="text-emerald-300">"{value}"</span><span class="text-subtle">,</span>{'\n'}</span>
-))}<span class="text-subtle">{"}"};</span></code></pre>
+    <div class="p-5 leading-6">
+      <p><span class="text-accent">const</span> <span class="text-fg">eric</span> <span class="text-subtle">= {'{'}</span></p>
+      <dl>
+        {
+          facts.map(([key, value]) => (
+            // Sangría francesa: si el valor no cabe, la segunda línea queda más metida
+            <div class="pl-8 -indent-4">
+              <dt class="inline text-sky-300">{key}</dt><span class="text-subtle">: </span><dd class="inline text-emerald-300">"{value}"</dd><span class="text-subtle">,</span>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="text-subtle">{'};'}</p>
+    </div>
   </aside>
 </div>
 
-<div class="mt-20 grid gap-12 md:grid-cols-[1fr_22rem]">
+<div class="mt-20" data-reveal>
+  <h3 class="mb-6 font-mono text-sm text-accent">{t.about.skills}</h3>
+  <dl class="divide-y divide-line rounded-2xl border border-line bg-surface">
+    {
+      skillGroups.map((group) => (
+        <div class="grid gap-3 px-5 py-4 sm:grid-cols-[12rem_1fr] sm:items-center">
+          <dt class="text-sm text-muted">{group.label[lang]}</dt>
+          <dd>
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-fg">{item}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</div>
+
+<div class="mt-12 grid gap-12 md:grid-cols-[1fr_22rem]">
   <div data-reveal>
-    <h3 class="mb-5 font-mono text-sm text-accent">Tech stack</h3>
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.softSkills}</h3>
+    <ul class="flex flex-wrap gap-2">
       {
-        techStack.map(({ name, icon }) => (
-          <li class="flex items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-sm text-fg transition-colors hover:border-line-strong">
-            <img src={icon} alt="" class="size-5" loading="lazy" />
-            {name}
-          </li>
+        t.about.softSkillList.map((skill) => (
+          <li class="rounded-full border border-line px-3 py-1.5 text-sm text-muted">{skill}</li>
         ))
       }
     </ul>
   </div>
   <div data-reveal>
-    <h3 class="mb-5 font-mono text-sm text-accent">Soft skills</h3>
-    <ul class="flex flex-wrap gap-2">
+    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.languages}</h3>
+    <dl class="space-y-3">
       {
-        softSkills.map((skill) => (
-          <li class="rounded-full border border-line px-3 py-1.5 text-sm text-muted">{skill}</li>
+        t.about.languageList.map(([language, level]) => (
+          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-0">
+            <dt class="text-fg">{language}</dt>
+            <dd class="text-sm text-muted">{level}</dd>
+          </div>
         ))
       }
-    </ul>
+    </dl>
   </div>
 </div>

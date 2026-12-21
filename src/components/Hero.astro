@@ -1,13 +1,21 @@
 ---
 import { Image } from 'astro:assets';
 import portrait from '../assets/me.webp';
+import type { Lang } from '../i18n/ui';
+import { rich, useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
 
-const CV_URL = 'https://drive.google.com/uc?export=download&id=135dSHaEDOLnXYa146E7UQLriJaElDSRj';
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 
 const socials = [
-  { href: 'https://www.linkedin.com/in/eric-moya-carmona', label: 'LinkedIn', icon: '/assets/icons/LinkedIn.svg', external: true },
-  { href: 'https://github.com/ShadeCoder7', label: 'GitHub', icon: '/assets/icons/GitHub.svg', external: true },
-  { href: 'mailto:ericmoyacarmona7@gmail.com', label: 'Email', icon: '/assets/icons/Mail.svg', external: false },
+  { href: profile.linkedin, label: 'LinkedIn', icon: '/assets/icons/LinkedIn.svg', external: true },
+  { href: profile.github, label: 'GitHub', icon: '/assets/icons/GitHub.svg', external: true },
+  { href: `mailto:${profile.email}`, label: t.hero.email, icon: '/assets/icons/Mail.svg', external: false },
 ];
 ---
 
@@ -20,31 +28,25 @@ const socials = [
             <span class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none"></span>
             <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
           </span>
-          Open to work
+          {t.hero.status}
         </span>
-        <span class="text-subtle">Seville, Spain</span>
+        <span class="text-subtle">{t.hero.location}</span>
       </div>
 
       <h1 class="text-5xl font-semibold tracking-tight text-balance md:text-7xl">
-        Eric Moya
+        {profile.name}
       </h1>
-      <p class="mt-3 font-mono text-base text-accent md:text-lg">
-        Software &amp; Mobile Developer
-      </p>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">
-        Passionate about creating innovative solutions with a focus on
-        <span class="text-fg">AI</span> and
-        <span class="text-fg">cross-platform application development</span>.
-      </p>
+      <p class="mt-3 font-mono text-base text-accent md:text-lg">{t.hero.role}</p>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted" set:html={rich(t.hero.tagline)} />
 
       <div class="mt-10 flex flex-wrap items-center gap-3">
         <a
-          href={CV_URL}
+          href={profile.cvUrl}
           download
           class="inline-flex items-center gap-2 rounded-full bg-accent-strong px-5 py-2.5 text-sm font-medium text-white transition hover:bg-violet-500"
         >
           <img src="/assets/icons/Download.svg" alt="" class="size-5" />
-          Download CV
+          {t.hero.downloadCv}
         </a>
         {
           socials.map(({ href, label, icon, external }) => (
@@ -63,10 +65,10 @@ const socials = [
 
     <!-- Retrato con marco desplazado -->
     <div class="relative order-first w-32 sm:w-44 md:order-0 md:mx-auto md:w-72" data-reveal>
-      <div aria-hidden="true" class="absolute inset-0 translate-x-2 translate-y-2 rounded-3xl md:translate-x-3 md:translate-y-3 border border-accent/40"></div>
+      <div aria-hidden="true" class="absolute inset-0 translate-x-2 translate-y-2 rounded-3xl border border-accent/40 md:translate-x-3 md:translate-y-3"></div>
       <Image
         src={portrait}
-        alt="Portrait of Eric Moya"
+        alt={t.hero.portraitAlt}
         width={576}
         height={576}
         loading="eager"

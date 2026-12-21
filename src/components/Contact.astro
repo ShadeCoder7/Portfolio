@@ -1,5 +1,14 @@
 ---
-const email = 'ericmoyacarmona7@gmail.com';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div
@@ -8,30 +17,33 @@ const email = 'ericmoyacarmona7@gmail.com';
 >
   <div aria-hidden="true" class="absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-accent-strong/25 blur-3xl"></div>
 
-  <p class="relative font-mono text-sm text-accent">Have a project or an opportunity?</p>
+  <p class="relative font-mono text-sm text-accent">{t.contact.eyebrow}</p>
   <h3 class="relative mt-3 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
-    Let’s build something together.
+    {t.contact.heading}
   </h3>
-  <p class="relative mx-auto mt-4 max-w-md text-muted">
-    I’m open to internships and junior roles. My inbox is always open, and I’ll get back to you as soon as I can.
-  </p>
+  <p class="relative mx-auto mt-4 max-w-md text-muted">{t.contact.text}</p>
 
   <div class="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
     <a
-      href={`mailto:${email}`}
+      href={`mailto:${profile.email}`}
       class="inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-medium text-white transition hover:bg-violet-500"
     >
       <img src="/assets/icons/Mail.svg" alt="" class="size-4" />
-      Send an email
+      {t.contact.send}
     </a>
+    <!-- Los <script> de Astro no ven el frontmatter: los datos llegan por atributos data-* -->
     <button
       id="copy-email"
       type="button"
-      data-email={email}
+      data-email={profile.email}
+      data-copy={t.contact.copy}
+      data-copied={t.contact.copied}
+      data-copied-status={t.contact.copiedStatus}
+      data-error={t.contact.copyError}
       class="inline-flex items-center gap-3 rounded-full border border-line-strong px-5 py-3 font-mono text-sm text-muted transition hover:border-accent/60 hover:text-fg"
     >
-      <span>{email}</span>
-      <span id="copy-label" class="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-fg">Copy</span>
+      <span>{profile.email}</span>
+      <span id="copy-label" class="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-fg">{t.contact.copy}</span>
     </button>
   </div>
   <p id="copy-status" class="sr-only" aria-live="polite"></p>
@@ -43,17 +55,16 @@ const email = 'ericmoyacarmona7@gmail.com';
   const status = document.getElementById('copy-status');
 
   button?.addEventListener('click', async () => {
-    // Los <script> de Astro no ven el frontmatter: el email llega por data-email
-    const email = button.dataset.email ?? '';
+    const { email = '', copy = '', copied = '', copiedStatus = '', error = '' } = button.dataset;
     try {
       await navigator.clipboard.writeText(email);
-      if (label) label.textContent = 'Copied ✓';
-      if (status) status.textContent = 'Email address copied to clipboard';
+      if (label) label.textContent = copied;
+      if (status) status.textContent = copiedStatus;
     } catch {
-      if (label) label.textContent = 'Error';
+      if (label) label.textContent = error;
     }
     setTimeout(() => {
-      if (label) label.textContent = 'Copy';
+      if (label) label.textContent = copy;
     }, 2000);
   });
 </script>

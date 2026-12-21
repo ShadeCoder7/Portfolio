@@ -1,39 +1,46 @@
 ---
-const jobs = [
-  {
-    title: 'Software & Mobile App Developer Intern',
-    company: 'CodeArts Solutions S.L.',
-    date: 'Mar 2025 – Jun 2025',
-    description: [
-      'Enhanced DPTelemetry app UI and features (C#, Unity, PostgreSQL).',
-      'API testing, bug fixing, and GitHub documentation.',
-      'Supported banking systems and web app foundations.',
-    ],
-  },
-];
+import type { Lang } from '../i18n/ui';
+import { formatPeriod } from '../i18n/utils';
+import { jobs } from '../data/experience';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
 ---
 
-<ol class="relative border-l border-line">
+<ol class="relative space-y-12 border-l border-line">
   {
     jobs.map((job) => (
-      <li class="relative pb-4 pl-8 last:pb-0" data-reveal>
+      <li class="relative pl-8" data-reveal>
         <span
           aria-hidden="true"
           class="absolute top-1.5 -left-[5px] size-[9px] rounded-full bg-accent ring-4 ring-accent/15"
         />
-        <div class="grid gap-x-10 gap-y-2 md:grid-cols-[10rem_1fr]">
-          <p class="font-mono text-sm text-subtle">{job.date}</p>
+        <div class="grid gap-x-10 gap-y-2 md:grid-cols-[12rem_1fr]">
+          <p class="font-mono text-sm text-subtle">{formatPeriod(job.start, job.end, lang)}</p>
           <div>
-            <h3 class="text-lg font-medium text-fg">{job.title}</h3>
-            <p class="text-accent">{job.company}</p>
+            <h3 class="text-lg font-medium text-fg">{job.role[lang]}</h3>
+            <p class="text-accent">
+              {job.company[lang]}
+              <span class="text-sm text-subtle"> · {job.type[lang]}</span>
+            </p>
             <ul class="mt-4 space-y-2 text-muted">
-              {job.description.map((line) => (
+              {job.highlights[lang].map((line) => (
                 <li class="flex gap-3">
-                  <span aria-hidden="true" class="mt-2.5 h-px w-3 shrink-0 bg-subtle" />
+                  <span aria-hidden="true" class="mt-3 h-px w-3 shrink-0 bg-subtle" />
                   {line}
                 </li>
               ))}
             </ul>
+            {job.tags && (
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {job.tags.map((tag) => (
+                  <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-muted">{tag}</li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </li>

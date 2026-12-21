@@ -1,11 +1,21 @@
 ---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const year = new Date().getFullYear();
 ---
 
 <footer class="border-t border-line">
   <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-subtle sm:flex-row">
-    <p>© {year} Eric Moya</p>
-    <p class="font-mono text-xs">Built with Astro &amp; Tailwind CSS</p>
-    <a href="#top" class="transition-colors hover:text-fg">Back to top ↑</a>
+    <p>© {year} {profile.fullName}</p>
+    <p class="font-mono text-xs">{t.footer.builtWith}</p>
+    <a href="#top" class="transition-colors hover:text-fg">{t.footer.backToTop}</a>
   </div>
 </footer>

@@ -1,79 +1,24 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import hopePaws from '../assets/projects/project-3.webp';
-import fraudDetection from '../assets/projects/project-2.webp';
-import portfolio from '../assets/projects/project-1.webp';
+import type { Lang } from '../i18n/ui';
+import { formatMonth, useTranslations } from '../i18n/utils';
+import { projects } from '../data/projects';
+import { profile } from '../data/profile';
 
-interface Project {
-  title: string;
-  subtitle: string;
-  description: string;
-  tags: string[];
-  github?: string;
-  link?: string;
-  image?: ImageMetadata;
+interface Props {
+  lang: Lang;
 }
 
-const PROJECTS: Project[] = [
-  {
-    title: 'Hope & Paws',
-    subtitle: 'Animal adoption mobile app',
-    description:
-      'Cross-platform mobile application to streamline responsible animal adoption in Spain. Built with Flutter and ASP.NET Core, it features secure Firebase authentication, real-time animal profile management, adoption request workflows, incident reporting, and a Dockerized PostgreSQL backend.',
-    github: 'https://github.com/ShadeCoder7/pet_app',
-    image: hopePaws,
-    tags: ['Flutter', 'Dart', 'ASP.NET Core', 'C#', 'PostgreSQL', 'Firebase'],
-  },
-  /* Uncomment when the project is ready (and add its image to src/assets/projects)
-  {
-    title: 'Daily Habit RPG',
-    subtitle: 'Gamified habit tracker mobile app',
-    description:
-      'Cross-platform Unity application to track daily habits with an RPG-style gamification layer. Built with C#, it features full CRUD habit management, an XP and leveling system, Tamagotchi-inspired avatar progression, achievement unlocking, local data persistence via PlayerPrefs, and pixel-art retro game aesthetics.',
-    tags: ['Unity', 'C#'],
-  }, */
-  {
-    title: 'Credit Card Fraud Detection',
-    subtitle: 'Machine learning for enhanced security',
-    description:
-      'AI-powered solution for credit card fraud detection. Focused on data cleaning, statistical analysis, visualization, and training machine learning models, achieving high accuracy in identifying fraudulent transactions.',
-    github: 'https://github.com/ShadeCoder7/credit-card-fraud-detection',
-    image: fraudDetection,
-    tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-  },
-  {
-    title: 'Personal Portfolio',
-    subtitle: 'Designed and built from scratch',
-    description:
-      'This website: designed and built from scratch to showcase my skills, experience, and projects, with a focus on clean design, intuitive navigation, and performance.',
-    link: 'https://ericm-dev-portfolio.netlify.app',
-    github: 'https://github.com/ShadeCoder7/Portfolio',
-    image: portfolio,
-    tags: ['Astro', 'Tailwind CSS', 'TypeScript'],
-  },
-  {
-    title: 'School Management System',
-    subtitle: 'Enhancing educational processes',
-    description:
-      'Comprehensive school management system to enhance educational processes, delivering user-friendly and efficient tools for managing school activities, student records, and administrative tasks.',
-    tags: ['Figma', 'Django', 'Python', 'React', 'MySQL'],
-  },
-  {
-    title: 'Culinary Social Network',
-    subtitle: 'A community for food enthusiasts',
-    description:
-      'Culinary-focused social network to build a community for sharing recipes and culinary experiences, fostering connections and engaging content.',
-    tags: ['Java', 'MySQL', 'JavaScript', 'Astro', 'Tailwind CSS'],
-  },
-];
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <div class="grid gap-6 md:grid-cols-2">
   {
-    PROJECTS.map((project, i) => {
+    projects.map((project, i) => {
       // El primer proyecto se destaca: ocupa las dos columnas con imagen y texto lado a lado
       const featured = i === 0;
+      const title = project.title[lang];
       return (
         <article
           data-reveal
@@ -91,14 +36,19 @@ const PROJECTS: Project[] = [
             {project.image ? (
               <Image
                 src={project.image}
-                alt={`Screenshot of ${project.title}`}
+                alt={`${t.projects.screenshotOf} ${title}`}
                 widths={[480, 800, 1200]}
                 sizes={featured ? '(min-width: 768px) 560px, 100vw' : '(min-width: 768px) 480px, 100vw'}
                 class="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             ) : (
-              <div class="grid size-full place-items-center bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] bg-size-[16px_16px]">
-                <span class="font-mono text-sm text-subtle">// work in progress</span>
+              // Sin captura: portada tipográfica con el nombre del proyecto
+              <div class="absolute inset-0 grid place-items-center bg-[radial-gradient(rgb(255_255_255/0.07)_1px,transparent_1px)] bg-size-[16px_16px]">
+                <span class="font-mono text-2xl text-fg/80">
+                  <span class="text-accent">&lt;</span>
+                  {title}
+                  <span class="text-accent"> /&gt;</span>
+                </span>
               </div>
             )}
           </div>
@@ -106,19 +56,22 @@ const PROJECTS: Project[] = [
           <div class="flex flex-1 flex-col p-6 md:p-7">
             <div class="flex items-start justify-between gap-4">
               <div>
-                <h3 class="text-xl font-medium text-fg">{project.title}</h3>
-                <p class="mt-1 text-sm text-accent">{project.subtitle}</p>
+                <h3 class="text-xl font-medium text-fg">{title}</h3>
+                <p class="mt-1 text-sm text-accent">{project.subtitle[lang]}</p>
               </div>
-              {!project.image && (
-                <span class="shrink-0 rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">
-                  In progress
-                </span>
-              )}
+              <div class="flex shrink-0 flex-col items-end gap-1.5">
+                {project.badge && (
+                  <span class="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-200">
+                    {project.badge}
+                  </span>
+                )}
+                {project.date && <span class="font-mono text-xs text-subtle">{formatMonth(project.date, lang)}</span>}
+              </div>
             </div>
 
-            <p class="mt-4 leading-relaxed text-muted">{project.description}</p>
+            <p class="mt-4 leading-relaxed text-muted">{project.description[lang]}</p>
 
-            <ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+            <ul class="mt-5 flex flex-wrap gap-2" aria-label={t.projects.technologies}>
               {project.tags.map((tag) => (
                 <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-muted">{tag}</li>
               ))}
@@ -134,7 +87,7 @@ const PROJECTS: Project[] = [
                     class="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
                   >
                     <img src="/assets/icons/GitHub.svg" alt="" class="size-4" />
-                    Source code
+                    {t.projects.sourceCode}
                   </a>
                 )}
                 {project.link && (
@@ -145,7 +98,7 @@ const PROJECTS: Project[] = [
                     class="inline-flex items-center gap-2 text-muted transition-colors hover:text-fg"
                   >
                     <img src="/assets/icons/Link.svg" alt="" class="size-4" />
-                    Live site
+                    {t.projects.liveSite}
                   </a>
                 )}
               </div>
@@ -159,11 +112,11 @@ const PROJECTS: Project[] = [
 
 <div class="mt-10 text-center" data-reveal>
   <a
-    href="https://github.com/ShadeCoder7?tab=repositories"
+    href={`${profile.github}?tab=repositories`}
     target="_blank"
     rel="noopener noreferrer"
     class="inline-flex items-center gap-2 font-mono text-sm text-muted transition-colors hover:text-accent"
   >
-    More projects on GitHub <span aria-hidden="true">→</span>
+    {t.projects.more} <span aria-hidden="true">→</span>
   </a>
 </div>

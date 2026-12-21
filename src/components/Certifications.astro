@@ -1,21 +1,15 @@
 ---
-interface Certification {
-  name: string;
-  issuer: string;
-  year: number;
+import type { Lang } from '../i18n/ui';
+import { formatNumber } from '../i18n/utils';
+import { certifications } from '../data/certifications';
+
+interface Props {
+  lang: Lang;
 }
 
-const certifications: Certification[] = [
-  { name: 'Advanced Backend Development Course: Python, Flask, Django', issuer: 'BeJob & IBM', year: 2025 },
-  { name: 'Web Development with Python', issuer: 'IBM', year: 2025 },
-  { name: 'Computer Security Audit', issuer: 'InFoca', year: 2025 },
-  { name: 'Artificial Intelligence Fundamentals', issuer: 'IBM', year: 2024 },
-  { name: 'Project Management with Agile Methodologies', issuer: 'Fundación Telefónica', year: 2024 },
-  { name: 'Web Design with HTML5 + CSS', issuer: 'Fundación Telefónica', year: 2024 },
-  { name: 'Programming with JavaScript', issuer: 'Fundación Telefónica', year: 2024 },
-];
+const { lang } = Astro.props;
 
-// Agrupa por año: { 2025: [...], 2024: [...] }
+// Agrupa por año: { 2025: [...], 2024: [...] }, manteniendo el orden del CV
 const byYear = Object.groupBy(certifications, (cert) => cert.year);
 const years = Object.keys(byYear)
   .map(Number)
@@ -25,17 +19,22 @@ const years = Object.keys(byYear)
 <div class="space-y-10">
   {
     years.map((year) => (
-      <div class="grid gap-4 md:grid-cols-[10rem_1fr]" data-reveal>
+      <div class="grid gap-4 md:grid-cols-[12rem_1fr]" data-reveal>
         <h3 class="font-mono text-sm text-subtle md:pt-4">{year}</h3>
         <ul class="divide-y divide-line rounded-2xl border border-line bg-surface">
-          {byYear[year]!
-            .toSorted((a, b) => a.name.localeCompare(b.name))
-            .map((cert) => (
-              <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                <span class="text-fg">{cert.name}</span>
-                <span class="shrink-0 text-sm text-muted">{cert.issuer}</span>
-              </li>
-            ))}
+          {byYear[year]!.map((cert) => (
+            <li class="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <span class="text-fg">{cert.name}</span>
+              <span class="flex shrink-0 items-center gap-3 text-sm text-muted">
+                {cert.issuer}
+                {cert.hours && (
+                  <span class="rounded-md bg-surface-2 px-2 py-0.5 font-mono text-xs text-subtle">
+                    {formatNumber(cert.hours, lang)} h
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
     ))
