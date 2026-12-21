@@ -1,15 +1,11 @@
-<footer class="rounded-lg shadow-sm m-4 dark:bg-gray-800" role="contentinfo" aria-label="Footer">
-  <div class="w-full mx-auto max-w-(--breakpoint-xl) p-4 flex items-center justify-between">
-    <span class="text-sm text-white dark:text-gray-400" aria-live="polite">© {new Date().getFullYear()}</span>
-    <nav aria-label="Footer Navigation">
-      <ul class="flex flex-wrap items-center text-sm font-medium text-white dark:text-gray-400">
-        <li>
-          <a href="#about" class="hover:underline me-4 md:me-6" aria-label="About section">About</a>
-        </li>
-        <li>
-          <a href="#contact" class="hover:underline" aria-label="Contact section">Contact</a>
-        </li>
-      </ul>
-    </nav>
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-subtle sm:flex-row">
+    <p>© {year} Eric Moya</p>
+    <p class="font-mono text-xs">Built with Astro &amp; Tailwind CSS</p>
+    <a href="#top" class="transition-colors hover:text-fg">Back to top ↑</a>
   </div>
 </footer>

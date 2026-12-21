@@ -9,6 +9,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/rubik": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",

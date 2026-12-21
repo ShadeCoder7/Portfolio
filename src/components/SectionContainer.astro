@@ -1,7 +1,31 @@
 ---
-const { class: className, id} = Astro.props
+interface Props {
+  id: string;
+  /** Número que aparece junto al título, p. ej. "01" */
+  index?: string;
+  title?: string;
+  class?: string;
+}
+
+const { id, index, title, class: className = '' } = Astro.props;
+const headingId = `${id}-heading`;
 ---
 
-<section id={id} class=`${className} w-full lg:w-[740px] mx-auto pb-24`>
-    <slot />
+<section
+  id={id}
+  aria-labelledby={title ? headingId : undefined}
+  class:list={['mx-auto w-full max-w-5xl px-6 py-20 md:py-28', className]}
+>
+  {
+    title && (
+      <div class="mb-12 flex items-center gap-4" data-reveal>
+        <span class="font-mono text-sm text-accent">{index}</span>
+        <h2 id={headingId} class="text-2xl font-semibold tracking-tight md:text-3xl">
+          {title}
+        </h2>
+        <span aria-hidden="true" class="h-px flex-1 bg-line" />
+      </div>
+    )
+  }
+  <slot />
 </section>

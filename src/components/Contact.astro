@@ -1,73 +1,59 @@
 ---
-const email = "ericmoyacarmona7@gmail.com";
+const email = 'ericmoyacarmona7@gmail.com';
 ---
 
-<section id="contact" class="flex flex-col items-center mt-5 p-5 rounded-lg shadow-md" aria-labelledby="contact-heading">
-    <h2 id="contact-heading" class="sr-only">Contact Information</h2>
+<div
+  class="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-14 text-center md:px-16"
+  data-reveal
+>
+  <div aria-hidden="true" class="absolute -top-24 left-1/2 h-48 w-2/3 -translate-x-1/2 rounded-full bg-accent-strong/25 blur-3xl"></div>
 
-    <button 
-        id="emailButton" 
-        data-email={email}
-        class="bg-violet-600 text-white py-1 px-4 my-2 cursor-pointer rounded-full transition duration-300 ease-in-out hover:bg-violet-900" 
-        aria-label="Send email to the specified address">
-        Send Email
+  <p class="relative font-mono text-sm text-accent">Have a project or an opportunity?</p>
+  <h3 class="relative mt-3 text-3xl font-semibold tracking-tight text-balance md:text-4xl">
+    Let’s build something together.
+  </h3>
+  <p class="relative mx-auto mt-4 max-w-md text-muted">
+    I’m open to internships and junior roles. My inbox is always open, and I’ll get back to you as soon as I can.
+  </p>
+
+  <div class="relative mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+    <a
+      href={`mailto:${email}`}
+      class="inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 text-sm font-medium text-white transition hover:bg-violet-500"
+    >
+      <img src="/assets/icons/Mail.svg" alt="" class="size-4" />
+      Send an email
+    </a>
+    <button
+      id="copy-email"
+      type="button"
+      data-email={email}
+      class="inline-flex items-center gap-3 rounded-full border border-line-strong px-5 py-3 font-mono text-sm text-muted transition hover:border-accent/60 hover:text-fg"
+    >
+      <span>{email}</span>
+      <span id="copy-label" class="rounded-md bg-surface-2 px-2 py-0.5 text-xs text-fg">Copy</span>
     </button>
-
-    <div 
-        class="email-container flex items-center px-5 py-2 rounded-full my-2 bg-gray-500" 
-        style="background-color: rgba(128, 128, 128, 0.5);" 
-        aria-live="polite"
-        aria-describedby="emailText">
-        
-        <p id="emailText" class="email-text m-0 text-base mr-2 text-white">{email}</p>
-
-        <button 
-            id="copyButton" 
-            class="bg-violet-600 text-white border border-white/30 py-1 px-2 cursor-pointer rounded-full transition duration-300 ease-in-out hover:bg-violet-900"
-            aria-label="Copy email address to clipboard">
-            <span id="arrow">&larr;</span> Copy
-        </button>
-    </div>
-</section>
+  </div>
+  <p id="copy-status" class="sr-only" aria-live="polite"></p>
+</div>
 
 <script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const emailButton = document.getElementById('emailButton');
-        // Los <script> de Astro se procesan aparte y NO ven las variables del
-        // frontmatter: el valor llega desde el HTML mediante un atributo data-*.
-        const email = emailButton?.dataset.email ?? '';
-        const copyButton = document.getElementById('copyButton');
-        const arrow = document.getElementById('arrow');
+  const button = document.getElementById('copy-email');
+  const label = document.getElementById('copy-label');
+  const status = document.getElementById('copy-status');
 
-        if (emailButton) {
-            emailButton.addEventListener('click', () => {
-                window.location.href = `mailto:${email}`;
-            });
-        }
-
-        if (copyButton) {
-            copyButton.addEventListener('click', copyEmail);
-        }
-    });
-
-    function copyEmail() {
-        const emailText = document.getElementById('emailText');
-        const copyButton = document.getElementById('copyButton');
-        const arrow = document.getElementById('arrow');
-        if (emailText && copyButton) {
-            const emailContent = emailText.textContent || '';
-            navigator.clipboard.writeText(emailContent).then(() => {
-                copyButton.textContent = 'Copied!';
-                copyButton.classList.add('bg-green-500');
-                const tickMark = document.createElement('span');
-                tickMark.innerHTML = ' ✔';
-                tickMark.classList.add('ml-2');
-                copyButton.appendChild(tickMark);
-                setTimeout(() => {
-                    copyButton.innerHTML = '<span id="arrow">&larr;</span> Copy';
-                    copyButton.classList.remove('bg-green-500');
-                }, 2000);
-            });
-        }
+  button?.addEventListener('click', async () => {
+    // Los <script> de Astro no ven el frontmatter: el email llega por data-email
+    const email = button.dataset.email ?? '';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (label) label.textContent = 'Copied ✓';
+      if (status) status.textContent = 'Email address copied to clipboard';
+    } catch {
+      if (label) label.textContent = 'Error';
     }
+    setTimeout(() => {
+      if (label) label.textContent = 'Copy';
+    }, 2000);
+  });
 </script>
