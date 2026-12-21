@@ -46,7 +46,14 @@ const absolute = (l: Lang) => new URL(localizePath(l), Astro.site).href;
     <link rel="icon" href="/assets/icons/Logo.ico" type="image/x-icon" />
     <meta name="generator" content={Astro.generator} />
     <!-- Se ejecuta antes de pintar: activa las animaciones solo si hay JS -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Desplazamiento suave solo tras la primera interacción (ver global.css): así el
+      // salto inicial a un #ancla al abrir la página es inmediato y no una animación.
+      const smooth = () => document.documentElement.classList.add('smooth-scroll');
+      addEventListener('pointerdown', smooth, { once: true });
+      addEventListener('keydown', smooth, { once: true });
+    </script>
   </head>
   <body class="min-h-screen font-sans text-fg">
     <!-- Fondo: cuadrícula de puntos que se desvanece + halo violeta -->

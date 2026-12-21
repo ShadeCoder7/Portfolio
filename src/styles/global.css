@@ -26,7 +26,6 @@
     background-color: var(--color-bg);
     color: var(--color-fg);
     color-scheme: dark;
-    scroll-behavior: smooth;
     /* Altura del header fijo: los anclajes (#projects...) no quedan tapados */
     scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
@@ -63,10 +62,16 @@ html:not(.js) .js-only {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Desplazamiento suave solo para los enlaces internos (#projects...), no al cargar:
+   la clase la añade el layout con la primera interacción del usuario. Si estuviera siempre activo, al
+   abrir /es/#contact el navegador recorrería toda la página animando hasta abajo. */
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-scroll {
+    scroll-behavior: smooth;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .js [data-reveal] {
     opacity: 1;
     transform: none;
