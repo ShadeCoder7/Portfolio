@@ -105,7 +105,7 @@ const en = {
   contact: {
     eyebrow: 'Have a project or an opportunity?',
     heading: 'Let’s build something together.',
-    text: 'I’m open to internships and junior roles. My inbox is always open, and I’ll get back to you as soon as I can.',
+    text: 'I’m looking for opportunities as a junior software developer, especially in technology for industrial environments. Write to me and I’ll get back to you as soon as I can.',
     send: 'Send an email',
     copy: 'Copy',
     copied: 'Copied ✓',
@@ -206,7 +206,7 @@ const es: UIStrings = {
   contact: {
     eyebrow: '¿Tienes un proyecto o una oportunidad?',
     heading: 'Construyamos algo juntos.',
-    text: 'Estoy abierto a prácticas y puestos junior. Mi bandeja de entrada siempre está abierta y te responderé lo antes posible.',
+    text: 'Busco oportunidades como desarrollador de software junior, especialmente en tecnología aplicada a entornos industriales. Escríbeme y te responderé lo antes posible.',
     send: 'Enviar un email',
     copy: 'Copiar',
     copied: 'Copiado ✓',
@@ -305,7 +305,7 @@ const de: UIStrings = {
   contact: {
     eyebrow: 'Sie haben ein Projekt oder eine Stelle?',
     heading: 'Lassen Sie uns zusammenarbeiten.',
-    text: 'Ich bin offen für Praktika und Junior-Positionen. Schreiben Sie mir gerne – ich melde mich so schnell wie möglich.',
+    text: 'Ich suche Möglichkeiten als Junior-Softwareentwickler, besonders im Bereich Technologie für industrielle Umgebungen. Schreiben Sie mir gerne – ich melde mich so schnell wie möglich.',
     send: 'E-Mail senden',
     copy: 'Kopieren',
     copied: 'Kopiert ✓',
@@ -405,7 +405,7 @@ const fr: UIStrings = {
   contact: {
     eyebrow: 'Un projet ou une opportunité\u202f?',
     heading: 'Construisons quelque chose ensemble.',
-    text: 'Je suis ouvert aux stages et aux postes junior. Écrivez-moi, je vous répondrai dès que possible.',
+    text: 'Je recherche des opportunités en tant que développeur logiciel junior, en particulier dans les technologies pour les environnements industriels. Écrivez-moi, je vous répondrai dès que possible.',
     send: 'Envoyer un e-mail',
     copy: 'Copier',
     copied: 'Copié ✓',
