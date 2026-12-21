@@ -16,7 +16,7 @@
   --color-line-strong: rgb(255 255 255 / 0.16);
   --color-fg: #ececf1;
   --color-muted: #a1a1b0;
-  --color-subtle: #6e6e80;
+  --color-subtle: #8b8b9e;
   --color-accent: #a78bfa;
   --color-accent-strong: #7c3aed;
 }
@@ -44,6 +44,11 @@
   }
 }
 
+/* Elementos que solo funcionan con JavaScript (p. ej. filtros): ocultos sin él */
+html:not(.js) .js-only {
+  display: none;
+}
+
 /* Aparición suave al hacer scroll. Solo se oculta si hay JS (clase .js en <html>),
    así sin JavaScript el contenido sigue siendo visible. */
 .js [data-reveal] {
@@ -66,5 +71,21 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* Entrada del hero: solo desplazamiento, sin opacidad. Así el texto cuenta como
+   pintado desde el primer frame y no retrasa el LCP (Largest Contentful Paint). */
+@keyframes hero-in {
+  from {
+    transform: translateY(12px);
+  }
+}
+.hero-in {
+  animation: hero-in 0.6s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-in {
+    animation: none;
   }
 }

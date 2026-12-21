@@ -1,0 +1,335 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+import { skillGroups, softSkills, spokenLanguages } from '../data/skills';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Lista plana de tecnologías, cada una con su grupo (para el filtro) y su índice (para la cascada)
+const skills = skillGroups.flatMap((group) => group.items.map((skill) => ({ ...skill, group: group.id })));
+const total = skills.length;
+---
+
+<!-- ───────── Competencias técnicas ───────── -->
+<div class="mt-20" data-reveal>
+  <div class="mb-6 flex flex-col gap-4">
+    <h3 class="font-mono text-sm text-accent">{t.about.skills}</h3>
+
+    <!-- Filtros: solo tienen sentido con JavaScript, así que se ocultan sin él -->
+    <div class="js-only -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={t.about.skillsFilter}>
+      <button type="button" class="skill-filter" data-filter="all" aria-pressed="true">
+        {t.about.skillsAll}<span>{total}</span>
+      </button>
+      {
+        skillGroups.map((group) => (
+          <button type="button" class="skill-filter" data-filter={group.id} aria-pressed="false">
+            {group.label[lang]}
+            <span>{group.items.length}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul id="skill-grid" class="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(6.25rem,1fr))] sm:gap-3">
+    {
+      skills.map(({ name, logo, group }, i) => (
+        <li class="skill-tile" data-group={group} style={`--brand: ${logo.color}; --i: ${i}`}>
+          <div class="tile">
+            <span class="logo" aria-hidden="true">
+              {logo.kind === 'brand' && (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d={logo.path} />
+                </svg>
+              )}
+              {logo.kind === 'image' && <img src={logo.src} alt="" loading="lazy" />}
+              {logo.kind === 'glyph' && <Fragment set:html={logo.svg} />}
+            </span>
+            <span class="name px-1 leading-tight">{name}</span>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<div class="mt-16 grid gap-12 md:grid-cols-[1fr_22rem]">
+  <!-- ───────── Soft skills ───────── -->
+  <div data-reveal>
+    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.softSkills}</h3>
+    <ul class="grid grid-cols-1 gap-3 min-[420px]:grid-cols-2">
+      {
+        softSkills.map((skill, i) => (
+          <li class="soft-skill stagger" style={`--i: ${i}`}>
+            <span class="soft-icon" aria-hidden="true" set:html={skill.icon} />
+            <span class="text-sm text-fg">{skill.label[lang]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <!-- ───────── Idiomas ───────── -->
+  <div data-reveal>
+    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.languages}</h3>
+    <dl class="space-y-5">
+      {
+        spokenLanguages.map((language, li) => (
+          <div class="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-2">
+            <dt class="text-fg">{language.name[lang]}</dt>
+            <dd class="text-sm text-muted">{language.level[lang]}</dd>
+            <dd class="col-span-2 flex gap-1.5" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <span
+                  class:list={['level-seg', n <= language.score && 'filled']}
+                  style={`--i: ${li * 5 + n}`}
+                />
+              ))}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</div>
+
+<style>
+  /* ── Filtros ── */
+  .skill-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 9999px;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .skill-filter span {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-subtle);
+  }
+  .skill-filter:hover {
+    color: var(--color-fg);
+    border-color: var(--color-line-strong);
+  }
+  .skill-filter[aria-pressed='true'] {
+    color: #fff;
+    background-color: var(--color-accent-strong);
+    border-color: var(--color-accent-strong);
+  }
+  .skill-filter[aria-pressed='true'] span {
+    color: rgb(255 255 255 / 0.7);
+  }
+
+  /* ── Baldosas de tecnologías ── */
+  .tile {
+    position: relative;
+    display: flex;
+    height: 5.75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background-color: var(--color-surface);
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1), border-color 0.3s, box-shadow 0.3s;
+  }
+  /* Halo con el color de la marca (invisible hasta el hover) */
+  .tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, color-mix(in oklab, var(--brand) 28%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .logo {
+    position: relative;
+    display: grid;
+    width: 1.875rem;
+    height: 1.875rem;
+    place-items: center;
+    color: var(--brand);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); /* pequeño rebote */
+  }
+  .logo :global(svg),
+  .logo img {
+    width: 100%;
+    height: 100%;
+  }
+  .name {
+    position: relative;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    text-align: center;
+    transition: color 0.3s;
+  }
+  @media (min-width: 640px) {
+    .tile {
+      height: 6.75rem;
+      gap: 0.75rem;
+    }
+    .logo {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+  .skill-tile:hover .tile {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--brand) 55%, transparent);
+    box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--brand) 70%, transparent);
+  }
+  .skill-tile:hover .tile::before {
+    opacity: 1;
+  }
+  .skill-tile:hover .logo {
+    transform: scale(1.18) rotate(-6deg);
+  }
+  .skill-tile:hover .name {
+    color: var(--color-fg);
+  }
+
+  /* ── Soft skills ── */
+  .soft-skill {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.875rem;
+    background-color: var(--color-surface);
+    padding: 0.75rem 1rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .soft-icon {
+    display: grid;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.625rem;
+    background-color: rgb(167 139 250 / 0.12);
+    color: var(--color-accent);
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .soft-icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .soft-skill:hover {
+    border-color: rgb(167 139 250 / 0.45);
+    transform: translateX(3px);
+  }
+  .soft-skill:hover .soft-icon {
+    background-color: var(--color-accent-strong);
+    color: #fff;
+  }
+  .soft-skill:hover .soft-icon :global(svg) {
+    animation: wiggle 0.5s ease-in-out;
+  }
+
+  /* ── Barras de nivel de idioma ── */
+  .level-seg {
+    height: 0.375rem;
+    flex: 1;
+    border-radius: 9999px;
+    background-color: var(--color-surface-2);
+  }
+  .level-seg.filled {
+    background-color: var(--color-accent);
+  }
+
+  /* ── Animaciones de entrada en cascada (solo cuando su bloque se revela) ── */
+  :global(.js) [data-reveal] .skill-tile,
+  :global(.js) [data-reveal] .stagger {
+    opacity: 0;
+  }
+  :global(.js) [data-reveal].is-visible .skill-tile,
+  :global(.js) [data-reveal].is-visible .stagger {
+    animation: pop-in 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: calc(var(--i) * 30ms);
+  }
+  :global(.js) [data-reveal] .level-seg.filled {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  :global(.js) [data-reveal].is-visible .level-seg.filled {
+    animation: grow 0.4s ease-out both;
+    animation-delay: calc(200ms + var(--i) * 60ms);
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes grow {
+    to {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    75% { transform: rotate(12deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) [data-reveal] .skill-tile,
+    :global(.js) [data-reveal] .stagger,
+    :global(.js) [data-reveal] .level-seg.filled {
+      opacity: 1;
+      transform: none;
+      animation: none !important;
+    }
+    .tile,
+    .logo,
+    .soft-skill {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Filtro por categoría: muestra solo las baldosas del grupo elegido y repite la cascada.
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.skill-filter');
+  const tiles = document.querySelectorAll<HTMLLIElement>('#skill-grid .skill-tile');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+
+      let visibleIndex = 0;
+      tiles.forEach((tile) => {
+        const match = filter === 'all' || tile.dataset.group === filter;
+        tile.hidden = !match;
+        if (!match || reduceMotion) return;
+        // Reinicia la animación: se quita, se fuerza un "reflow" y se vuelve a poner
+        tile.style.setProperty('--i', String(visibleIndex++));
+        tile.style.animation = 'none';
+        void tile.offsetWidth;
+        tile.style.animation = '';
+      });
+    });
+  });
+</script>

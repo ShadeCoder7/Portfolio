@@ -68,39 +68,21 @@ const en = {
     screenshotOf: 'Screenshot of',
   },
   about: {
-    background: 'Background',
-    backgroundText:
-      'I’m passionate about **multiplatform development** and enjoy building efficient, scalable and user-friendly applications. I earned my **Higher Technician degree in Multiplatform Application Development (DAM)**, specializing in **Machine Learning**, with a final grade of **9.47/10**, and I constantly push myself beyond the classroom, picking up new technologies and tackling challenges with enthusiasm.',
-    next: 'What’s next',
-    nextText:
-      'I’m now in my **second year of Computer Engineering** at UTAMED. I’m especially interested in building **technology solutions for industrial environments**, applying what I learn to real-world problems.',
-    beyond: 'Beyond code',
-    beyondText:
-      'I’m an avid gamer and enjoy exploring new restaurants. I’m also involved in an animal-rescue group that finds loving homes for abandoned pets. My two cats, **Loki** and **Wanda**, keep me company every day — and yes, they’re named after Marvel characters (no world domination at home… for now).',
-    facts: {
-      location: 'Seville, Spain',
-      education: 'DAM · ML specialization',
-      studying: 'Computer Engineering',
-      languages: 'Spanish, English, French',
+    intro:
+      'I’m a **junior software developer** who enjoys building efficient, user-friendly **multiplatform apps**. I’m in my second year of Computer Engineering and especially interested in **technology for industrial environments**.',
+    stats: {
+      grade: 'DAM final grade',
+      year: '2nd',
+      yearLabel: 'year of Computer Engineering',
+      certifications: 'certifications',
+      projects: 'projects',
     },
+    beyond: 'Beyond code',
     skills: 'Technical skills',
+    skillsAll: 'All',
+    skillsFilter: 'Filter by category',
     softSkills: 'Soft skills',
-    softSkillList: [
-      'Teamwork',
-      'Communication',
-      'Adaptability',
-      'Time management',
-      'Problem solving',
-      'Creativity',
-      'Critical thinking',
-      'Leadership',
-    ],
     languages: 'Languages',
-    languageList: [
-      ['Spanish', 'Native'],
-      ['English', 'Upper intermediate'],
-      ['French', 'Basic'],
-    ] as [string, string][],
   },
   contact: {
     eyebrow: 'Have a project or an opportunity?',
@@ -169,39 +151,21 @@ const es: UIStrings = {
     screenshotOf: 'Captura de',
   },
   about: {
-    background: 'Trayectoria',
-    backgroundText:
-      'Me apasiona el **desarrollo multiplataforma** y disfruto creando aplicaciones eficientes, escalables y fáciles de usar. Obtuve el título de **Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)**, con especialidad en **Machine Learning** y una nota media de **9,47**, y siempre voy más allá de lo que se ve en clase: me gusta aprender nuevas tecnologías y afrontar retos con entusiasmo.',
-    next: 'Próximos pasos',
-    nextText:
-      'Ahora curso **segundo de Ingeniería Informática** en la UTAMED. Me interesa especialmente el desarrollo de **soluciones tecnológicas aplicadas a entornos industriales**, llevando lo que aprendo a problemas reales.',
-    beyond: 'Más allá del código',
-    beyondText:
-      'Soy un gran aficionado a los videojuegos y me encanta descubrir restaurantes nuevos. También colaboro con un grupo de rescate animal que busca hogares para mascotas abandonadas. Mis dos gatos, **Loki** y **Wanda**, me acompañan cada día; y sí, se llaman así por los personajes de Marvel (por ahora, nada de dominar el mundo en casa…).',
-    facts: {
-      location: 'Sevilla, España',
-      education: 'DAM · especialidad ML',
-      studying: 'Ingeniería Informática',
-      languages: 'Español, inglés, francés',
+    intro:
+      'Soy **desarrollador de software junior** y disfruto creando **aplicaciones multiplataforma** eficientes y fáciles de usar. Curso segundo de Ingeniería Informática y me interesa especialmente la **tecnología aplicada a entornos industriales**.',
+    stats: {
+      grade: 'nota media del DAM',
+      year: '2.º',
+      yearLabel: 'curso de Ingeniería Informática',
+      certifications: 'certificaciones',
+      projects: 'proyectos',
     },
+    beyond: 'Más allá del código',
     skills: 'Competencias técnicas',
+    skillsAll: 'Todas',
+    skillsFilter: 'Filtrar por categoría',
     softSkills: 'Habilidades blandas',
-    softSkillList: [
-      'Trabajo en equipo',
-      'Comunicación',
-      'Adaptabilidad',
-      'Gestión del tiempo',
-      'Resolución de problemas',
-      'Creatividad',
-      'Pensamiento crítico',
-      'Liderazgo',
-    ],
     languages: 'Idiomas',
-    languageList: [
-      ['Español', 'Nativo'],
-      ['Inglés', 'Intermedio alto'],
-      ['Francés', 'Básico'],
-    ],
   },
   contact: {
     eyebrow: '¿Tienes un proyecto o una oportunidad?',
@@ -268,39 +232,21 @@ const de: UIStrings = {
     screenshotOf: 'Screenshot von',
   },
   about: {
-    background: 'Werdegang',
-    backgroundText:
-      'Ich begeistere mich für **plattformübergreifende Entwicklung** und entwickle gerne effiziente, skalierbare und benutzerfreundliche Anwendungen. Meinen **höheren Berufsabschluss in plattformübergreifender Anwendungsentwicklung (DAM)** mit Schwerpunkt **Machine Learning** habe ich mit einem Notendurchschnitt von **9,47/10** abgeschlossen, und ich lerne ständig über den Unterricht hinaus – neue Technologien und Herausforderungen nehme ich mit Begeisterung an.',
-    next: 'Nächste Schritte',
-    nextText:
-      'Derzeit studiere ich im **zweiten Jahr Informatik** an der UTAMED. Besonders interessiere ich mich für **technologische Lösungen für industrielle Umgebungen** und wende das Gelernte gerne auf reale Probleme an.',
-    beyond: 'Abseits des Codes',
-    beyondText:
-      'Ich bin leidenschaftlicher Gamer und probiere gerne neue Restaurants aus. Außerdem engagiere ich mich in einer Tierschutzgruppe, die ein liebevolles Zuhause für ausgesetzte Tiere sucht. Meine beiden Katzen **Loki** und **Wanda** leisten mir jeden Tag Gesellschaft – und ja, sie sind nach den Marvel-Figuren benannt (bisher keine Weltherrschaft zu Hause … noch nicht).',
-    facts: {
-      location: 'Sevilla, Spanien',
-      education: 'DAM · Schwerpunkt ML',
-      studying: 'Informatik',
-      languages: 'Spanisch, Englisch, Französisch',
+    intro:
+      'Ich bin **Junior-Softwareentwickler** und entwickle gerne effiziente, benutzerfreundliche **plattformübergreifende Apps**. Ich studiere im zweiten Jahr Informatik und interessiere mich besonders für **Technologie in industriellen Umgebungen**.',
+    stats: {
+      grade: 'DAM-Abschlussnote',
+      year: '2.',
+      yearLabel: 'Studienjahr Informatik',
+      certifications: 'Zertifikate',
+      projects: 'Projekte',
     },
+    beyond: 'Abseits des Codes',
     skills: 'Technische Kompetenzen',
+    skillsAll: 'Alle',
+    skillsFilter: 'Nach Kategorie filtern',
     softSkills: 'Soft Skills',
-    softSkillList: [
-      'Teamfähigkeit',
-      'Kommunikation',
-      'Anpassungsfähigkeit',
-      'Zeitmanagement',
-      'Problemlösung',
-      'Kreativität',
-      'Kritisches Denken',
-      'Führung',
-    ],
     languages: 'Sprachen',
-    languageList: [
-      ['Spanisch', 'Muttersprache'],
-      ['Englisch', 'Obere Mittelstufe'],
-      ['Französisch', 'Grundkenntnisse'],
-    ],
   },
   contact: {
     eyebrow: 'Sie haben ein Projekt oder eine Stelle?',
@@ -368,39 +314,21 @@ const fr: UIStrings = {
     screenshotOf: 'Capture d’écran de',
   },
   about: {
-    background: 'Parcours',
-    backgroundText:
-      'Passionné par le **développement multiplateforme**, j’aime concevoir des applications efficaces, évolutives et faciles à utiliser. J’ai obtenu mon **diplôme de technicien supérieur en développement d’applications multiplateformes (DAM)**, spécialité **Machine Learning**, avec une moyenne de **9,47/10**, et je vais constamment au-delà des cours en adoptant de nouvelles technologies et en relevant les défis avec enthousiasme.',
-    next: 'Et ensuite',
-    nextText:
-      'Je suis actuellement en **deuxième année d’ingénierie informatique** à l’UTAMED. Je m’intéresse particulièrement aux **solutions technologiques pour les environnements industriels**, en appliquant ce que j’apprends à des problèmes concrets.',
-    beyond: 'En dehors du code',
-    beyondText:
-      'Grand amateur de jeux vidéo, j’aime aussi découvrir de nouveaux restaurants. Je participe à une association de protection animale qui trouve des foyers aimants pour les animaux abandonnés. Mes deux chats, **Loki** et **Wanda**, me tiennent compagnie chaque jour — et oui, ils portent les noms des personnages Marvel (pas encore de domination du monde à la maison… pour l’instant).',
-    facts: {
-      location: 'Séville, Espagne',
-      education: 'DAM · spécialité ML',
-      studying: 'Ingénierie informatique',
-      languages: 'Espagnol, anglais, français',
+    intro:
+      'Je suis **développeur logiciel junior** et j’aime concevoir des **applications multiplateformes** efficaces et faciles à utiliser. En deuxième année d’ingénierie informatique, je m’intéresse particulièrement aux **technologies pour les environnements industriels**.',
+    stats: {
+      grade: 'moyenne du DAM',
+      year: '2e',
+      yearLabel: 'année d’ingénierie informatique',
+      certifications: 'certifications',
+      projects: 'projets',
     },
+    beyond: 'En dehors du code',
     skills: 'Compétences techniques',
+    skillsAll: 'Toutes',
+    skillsFilter: 'Filtrer par catégorie',
     softSkills: 'Savoir-être',
-    softSkillList: [
-      'Travail en équipe',
-      'Communication',
-      'Adaptabilité',
-      'Gestion du temps',
-      'Résolution de problèmes',
-      'Créativité',
-      'Esprit critique',
-      'Leadership',
-    ],
     languages: 'Langues',
-    languageList: [
-      ['Espagnol', 'Langue maternelle'],
-      ['Anglais', 'Intermédiaire avancé'],
-      ['Français', 'Notions de base'],
-    ],
   },
   contact: {
     eyebrow: 'Un projet ou une opportunité\u202f?',

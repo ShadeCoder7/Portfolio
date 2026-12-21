@@ -1,7 +1,11 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { rich, useTranslations } from '../i18n/utils';
-import { skillGroups } from '../data/skills';
+import { formatNumber, rich, useTranslations } from '../i18n/utils';
+import { studies } from '../data/education';
+import { certifications } from '../data/certifications';
+import { projects } from '../data/projects';
+import { interests } from '../data/interests';
+import Skills from './Skills.astro';
 
 interface Props {
   lang: Lang;
@@ -10,102 +14,112 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-// Datos de la tarjeta "about.ts". Las claves son código, así que no se traducen.
-const facts: [string, string][] = [
-  ['role', t.hero.role],
-  ['location', t.about.facts.location],
-  ['education', t.about.facts.education],
-  ['studying', t.about.facts.studying],
-  ['languages', t.about.facts.languages],
-  ['cats', 'Loki & Wanda'],
+// Cifras destacadas. Las que salen de los datos se actualizan solas al añadir
+// una certificación o un proyecto.
+const grade = studies.find((s) => s.grade)?.grade ?? 0;
+const stats: { value?: number; decimals?: number; text?: string; label: string }[] = [
+  { value: grade, decimals: 2, label: t.about.stats.grade },
+  { text: t.about.stats.year, label: t.about.stats.yearLabel },
+  { value: certifications.length, decimals: 0, label: t.about.stats.certifications },
+  { value: projects.length, decimals: 0, label: t.about.stats.projects },
 ];
 
-const blocks = [
-  [t.about.background, t.about.backgroundText],
-  [t.about.next, t.about.nextText],
-  [t.about.beyond, t.about.beyondText],
-];
 ---
 
-<div class="grid gap-12 md:grid-cols-[1fr_22rem]">
-  <div class="space-y-8 text-lg leading-relaxed text-muted" data-reveal>
-    {
-      blocks.map(([heading, text]) => (
-        <div>
-          <h3 class="mb-2 font-mono text-sm text-accent">{heading}</h3>
-          <p set:html={rich(text)} />
-        </div>
-      ))
-    }
-  </div>
+<div data-reveal>
+  <div>
+    <p class="max-w-3xl text-xl leading-relaxed text-pretty text-muted md:text-2xl md:leading-relaxed" set:html={rich(t.about.intro)} />
 
-  <!-- Tarjeta estilo editor de código -->
-  <aside class="self-start overflow-hidden rounded-2xl border border-line bg-surface font-mono text-xs md:sticky md:top-24" data-reveal>
-    <div class="flex items-center gap-2 border-b border-line px-4 py-3" aria-hidden="true">
-      <span class="size-2.5 rounded-full bg-white/15"></span>
-      <span class="size-2.5 rounded-full bg-white/15"></span>
-      <span class="size-2.5 rounded-full bg-white/15"></span>
-      <span class="ml-2 text-subtle">about.ts</span>
-    </div>
-    <div class="p-5 leading-6">
-      <p><span class="text-accent">const</span> <span class="text-fg">eric</span> <span class="text-subtle">= {'{'}</span></p>
-      <dl>
-        {
-          facts.map(([key, value]) => (
-            // Sangría francesa: si el valor no cabe, la segunda línea queda más metida
-            <div class="pl-8 -indent-4">
-              <dt class="inline text-sky-300">{key}</dt><span class="text-subtle">: </span><dd class="inline text-emerald-300">"{value}"</dd><span class="text-subtle">,</span>
-            </div>
-          ))
-        }
-      </dl>
-      <p class="text-subtle">{'};'}</p>
-    </div>
-  </aside>
-</div>
-
-<div class="mt-20" data-reveal>
-  <h3 class="mb-6 font-mono text-sm text-accent">{t.about.skills}</h3>
-  <dl class="divide-y divide-line rounded-2xl border border-line bg-surface">
-    {
-      skillGroups.map((group) => (
-        <div class="grid gap-3 px-5 py-4 sm:grid-cols-[12rem_1fr] sm:items-center">
-          <dt class="text-sm text-muted">{group.label[lang]}</dt>
-          <dd>
-            <ul class="flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li class="rounded-md bg-surface-2 px-2 py-1 font-mono text-xs text-fg">{item}</li>
-              ))}
-            </ul>
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-</div>
-
-<div class="mt-12 grid gap-12 md:grid-cols-[1fr_22rem]">
-  <div data-reveal>
-    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.softSkills}</h3>
-    <ul class="flex flex-wrap gap-2">
+    <!-- Cifras: el número final ya está en el HTML; el JS solo anima la cuenta -->
+    <dl class="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
       {
-        t.about.softSkillList.map((skill) => (
-          <li class="rounded-full border border-line px-3 py-1.5 text-sm text-muted">{skill}</li>
-        ))
-      }
-    </ul>
-  </div>
-  <div data-reveal>
-    <h3 class="mb-5 font-mono text-sm text-accent">{t.about.languages}</h3>
-    <dl class="space-y-3">
-      {
-        t.about.languageList.map(([language, level]) => (
-          <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3 last:border-0">
-            <dt class="text-fg">{language}</dt>
-            <dd class="text-sm text-muted">{level}</dd>
+        stats.map((stat) => (
+          <div class="flex flex-col-reverse justify-end rounded-2xl border border-line bg-surface p-4">
+            <dt class="mt-1 text-xs leading-snug text-muted">{stat.label}</dt>
+            <dd
+              class="font-mono text-3xl font-semibold text-fg"
+              data-count-to={stat.value}
+              data-decimals={stat.decimals}
+            >
+              {stat.text ?? formatNumber(stat.value!, lang)}
+            </dd>
           </div>
         ))
       }
     </dl>
   </div>
+
 </div>
+
+<Skills lang={lang} />
+
+<!-- Más allá del código -->
+<div class="mt-16" data-reveal>
+  <h3 class="mb-5 font-mono text-sm text-accent">{t.about.beyond}</h3>
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      interests.map((interest) => (
+        <li class="interest group rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-accent/45">
+          <span
+            class="interest-icon mb-4 grid size-11 place-items-center rounded-xl bg-accent/12 text-accent transition-colors group-hover:bg-accent-strong group-hover:text-white [&_svg]:size-5"
+            aria-hidden="true"
+            set:html={interest.icon}
+          />
+          <p class="font-medium text-fg">{interest.title[lang]}</p>
+          {interest.note && <p class="mt-1 text-sm leading-snug text-muted">{interest.note[lang]}</p>}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .interest:hover .interest-icon :global(svg) {
+    animation: bounce-tilt 0.6s ease-in-out;
+  }
+  @keyframes bounce-tilt {
+    0%, 100% { transform: none; }
+    30% { transform: translateY(-3px) rotate(-10deg); }
+    60% { transform: translateY(0) rotate(8deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .interest:hover .interest-icon :global(svg) {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Cuenta animada de 0 al valor final cuando la cifra entra en pantalla.
+  const lang = document.documentElement.lang;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const animate = (el: HTMLElement) => {
+    const target = Number(el.dataset.countTo);
+    const decimals = Number(el.dataset.decimals ?? 0);
+    const format = new Intl.NumberFormat(lang, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    const duration = 1200;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic: rápido al principio, suave al final
+      el.textContent = format.format(target * eased);
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (!reduceMotion) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          animate(entry.target as HTMLElement);
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    document.querySelectorAll<HTMLElement>('[data-count-to]').forEach((el) => observer.observe(el));
+  }
+</script>

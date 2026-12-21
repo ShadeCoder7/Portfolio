@@ -2,6 +2,8 @@
 import '@fontsource-variable/rubik';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+// Vite resuelve `?url` a la ruta final (con hash) del fichero, para poder precargarlo.
+import rubikLatin from '@fontsource-variable/rubik/files/rubik-latin-wght-normal.woff2?url';
 
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -28,6 +30,7 @@ const absolute = (l: Lang) => new URL(localizePath(l), Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={t.meta.description} />
     <meta name="theme-color" content="#0b0b10" />
+    <link rel="preload" href={rubikLatin} as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={absolute(lang)} />
 
     <!-- hreflang: le dice a Google qué URL corresponde a cada idioma -->
