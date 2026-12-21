@@ -7,6 +7,7 @@ const email = "ericmoyacarmona7@gmail.com";
 
     <button 
         id="emailButton" 
+        data-email={email}
         class="bg-violet-600 text-white py-1 px-4 my-2 cursor-pointer rounded-full transition duration-300 ease-in-out hover:bg-violet-900" 
         aria-label="Send email to the specified address">
         Send Email
@@ -22,7 +23,7 @@ const email = "ericmoyacarmona7@gmail.com";
 
         <button 
             id="copyButton" 
-            class="bg-violet-600 text-white border border-white border-opacity-30 py-1 px-2 cursor-pointer rounded-full transition duration-300 ease-in-out hover:bg-violet-900"
+            class="bg-violet-600 text-white border border-white/30 py-1 px-2 cursor-pointer rounded-full transition duration-300 ease-in-out hover:bg-violet-900"
             aria-label="Copy email address to clipboard">
             <span id="arrow">&larr;</span> Copy
         </button>
@@ -30,9 +31,11 @@ const email = "ericmoyacarmona7@gmail.com";
 </section>
 
 <script>
-    const email = "{email}";
     document.addEventListener('DOMContentLoaded', () => {
         const emailButton = document.getElementById('emailButton');
+        // Los <script> de Astro se procesan aparte y NO ven las variables del
+        // frontmatter: el valor llega desde el HTML mediante un atributo data-*.
+        const email = emailButton?.dataset.email ?? '';
         const copyButton = document.getElementById('copyButton');
         const arrow = document.getElementById('arrow');
 
