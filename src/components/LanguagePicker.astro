@@ -31,6 +31,7 @@ const t = useTranslations(lang);
             hreflang={code}
             lang={code}
             data-lang-link
+            data-astro-prefetch="viewport"
             aria-current={code === lang ? 'true' : undefined}
             class:list={[
               'flex items-center justify-between rounded-lg px-3 py-2 text-sm transition-colors hover:bg-surface-2',
@@ -47,6 +48,16 @@ const t = useTranslations(lang);
 </details>
 
 <script>
+  /** Id de la última sección cuyo inicio ya ha pasado el tercio superior de la pantalla. */
+  function currentSection(): string | undefined {
+    const line = window.innerHeight / 3;
+    let current: string | undefined;
+    for (const section of document.querySelectorAll<HTMLElement>('main section[id]')) {
+      if (section.getBoundingClientRect().top <= line) current = section.id;
+    }
+    return current;
+  }
+
   document.querySelectorAll<HTMLDetailsElement>('.lang-picker').forEach((picker) => {
     // Cerrar al pulsar fuera o con Escape
     document.addEventListener('click', (e) => {
@@ -59,10 +70,13 @@ const t = useTranslations(lang);
       }
     });
 
-    // Al cambiar de idioma, conservar la sección actual (#projects, #contact...)
+    // Al cambiar de idioma, abrir la página nueva en la sección que se está viendo.
+    // No vale window.location.hash: guarda el último enlace interno pulsado (#contact)
+    // aunque después el usuario haya vuelto arriba haciendo scroll.
     picker.querySelectorAll<HTMLAnchorElement>('[data-lang-link]').forEach((link) => {
       link.addEventListener('click', () => {
-        link.hash = window.location.hash;
+        const section = currentSection();
+        link.hash = section && section !== 'top' ? section : '';
       });
     });
   });

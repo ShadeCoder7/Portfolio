@@ -9,6 +9,9 @@ export default defineConfig({
   // eliminan los saltos de línea entre elementos (p. ej. "on <span>AI</span> and"
   // se pegaba como "onAIand"). `true` mantiene el comportamiento de Astro 5.
   compressHTML: true,
+  // Precarga de páginas: solo en los enlaces con data-astro-prefetch (selector de idioma).
+  // Con "viewport" se descargan al hacerse visibles, es decir, al abrir el selector.
+  prefetch: { prefetchAll: false },
   vite: {
     // Tailwind CSS v4 se integra como plugin de Vite
     plugins: [tailwindcss()],
