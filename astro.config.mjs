@@ -1,18 +1,14 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  integrations: [
-    tailwind()
-  ],
+  // Astro 7 aplica por defecto las reglas de espacios de JSX ('jsx'), que
+  // eliminan los saltos de línea entre elementos (p. ej. "on <span>AI</span> and"
+  // se pegaba como "onAIand"). `true` mantiene el comportamiento de Astro 5.
+  compressHTML: true,
   vite: {
-    build: {
-      minify: 'esbuild',
-      cssCodeSplit: true,
-    },
-    plugins: [
-      // Puedes agregar más plugins aquí si los necesitas
-    ],
+    // Tailwind CSS v4 se integra como plugin de Vite
+    plugins: [tailwindcss()],
   },
 });
